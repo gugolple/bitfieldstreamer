@@ -70,8 +70,6 @@ WORD_TYPE generate_mask(unsigned int const size, unsigned int const start)
 {
     unsigned int i;
     WORD_TYPE mask = 0;
-    /* Debug TEST */
-    assert(size>0);
     /* Allowed within the space */
     assert(size<=WORD_SIZE);
     assert(start<=WORD_SIZE);
@@ -260,21 +258,26 @@ RESULT memory_copy_bitfieldstream(
     int const bit_count)
 {
     RESULT result = ERROR;
-    RESULT const source_allowed = check_operation_allowed(source,bit_count);
-    RESULT const dest_allowed = check_operation_allowed(dest,bit_count);
-;
+    RESULT source_allowed = ERROR;
+    RESULT dest_allowed = ERROR;
 
     /* Insure valid streams */
     assert_bitfieldstream_valid(source);
     assert_bitfieldstream_valid(dest);
     assert(bit_count>0);
 
+    /* Inicialize values */
+    source_allowed = check_operation_allowed(source,bit_count);
+    dest_allowed = check_operation_allowed(dest,bit_count);
+
+
     /* BOTH BITFIELDSTREAMS MUST have enough data to complete
      * the copy.
      */
     if( source_allowed == OK && dest_allowed == OK)
     {
-        memory_copy_bitfieldstream_logic(source,dest,bit_count);
+        result = OK;
+        result = memory_copy_bitfieldstream_logic(source,dest,bit_count);
     }
     else
     {
