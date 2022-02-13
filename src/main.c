@@ -27,6 +27,7 @@ void print_by_char_hex(WORD_TYPE const val)
 {
     WORD_TYPE const * buff_itr = buffer;
     int i = 0;
+    printf("\n");
     printf("Buffer\n");
     for(i=0;i<size;i++)
     {
