@@ -8,4 +8,6 @@ project(bitfieldstreamer)
 add_executable(bitfieldstreamer src/main.c src/bitfieldstreamer.c)
 
 # CFlafs for compile
-set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -ansi -O0 -Wall -Wextra -ggdb3")
+set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -ansi -Wall -Wextra")
+set(CMAKE_C_FLAGS_DEBUG "${CMAKE_C_FLAGS_DEBUG} -O0 -ggdb3")
+set(CMAKE_C_FLAGS_RELEASE "${CMAKE_C_FLAGS_RELEASE} -O2 -g")
