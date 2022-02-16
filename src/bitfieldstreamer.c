@@ -286,6 +286,7 @@ RESULT memory_copy_bitfieldstream(
         result = OK;
         result = memory_copy_bitfieldstream_logic(source,dest,bit_count);
     }
+#ifndef NDEBUG
     else
     {
         fprintf(stderr,"Operation not allowed:\n");
@@ -298,6 +299,7 @@ RESULT memory_copy_bitfieldstream(
             fprintf(stderr,"\tDESTINY not large enough\n");
         }
     }
+#endif
     return result;
 }
 
