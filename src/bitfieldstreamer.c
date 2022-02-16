@@ -188,7 +188,6 @@ RESULT memory_copy_word_bitfieldstream(
     }
     else
     {
-        printf("Full Word\n");
         mask = ~0;
     }
     temporal_value = 
