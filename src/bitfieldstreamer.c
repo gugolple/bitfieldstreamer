@@ -215,12 +215,11 @@ RESULT memory_copy_word_bitfieldstream(
 /* Called from memory_copy_bitfieldstream,
  * handles the main logic part of the process
  */
-RESULT memory_copy_bitfieldstream_logic(
+void memory_copy_bitfieldstream_logic(
     struct bitfieldstream * const source,
     struct bitfieldstream * const dest,
     int const bit_count)
 {
-    RESULT result = ERROR;
     int remaining_source, remaining_dest;
     int remaining_bits_count;
     int amount_bits;
@@ -250,9 +249,6 @@ RESULT memory_copy_bitfieldstream_logic(
         advance_bits_bitfieldstream(dest,amount_bits);
         remaining_bits_count -= amount_bits;
     }
-    result = OK;
-    
-    return result;
 }
 
 /* Callpoint of a memory copy, it will loop
@@ -283,8 +279,8 @@ RESULT memory_copy_bitfieldstream(
      */
     if( source_allowed == OK && dest_allowed == OK)
     {
+        memory_copy_bitfieldstream_logic(source,dest,bit_count);
         result = OK;
-        result = memory_copy_bitfieldstream_logic(source,dest,bit_count);
     }
 #ifndef NDEBUG
     else
