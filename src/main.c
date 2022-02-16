@@ -91,6 +91,14 @@ int procesado(int argc, char** argv)
     bfsr_p = &bfsr;
     init_bitfieldstream_notclean(bfsr_p, BUFFER_SIZE, buffer);
 
+    printf("Struct Values\n");
+    printf("SV 0 Value: %d\n",pf.val0);
+    printf("SV 1 Value: %d\n",pf.val1);
+    printf("SV 2 Value: %d\n",pf.val2);
+    printf("SV 3 Value: %d\n",pf.val3);
+    printf("SV 4 Value: %d\n",pf.val4);
+    printf("SV 5 Value: %d\n",pf.val5);
+    printf("SV 6 Value: %d\n",pf.val6);
     printf("Values READ\n");
     for(ui=0; ui<(sizeof(PRUEBA_FIELDS_BITS)/sizeof(PRUEBA_FIELDS_BITS[0]));ui++)
     {

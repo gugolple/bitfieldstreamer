@@ -182,7 +182,15 @@ RESULT memory_copy_word_bitfieldstream(
     /* Could be argued to only be generated when required,
      * but it is expected to be generated in most cases
      */
-    mask = generate_mask(bit_count,source->current_bit);
+    if(bit_count != WORD_SIZE)
+    {
+        mask = generate_mask(bit_count,source->current_bit);
+    }
+    else
+    {
+        printf("Full Word\n");
+        mask = ~0;
+    }
     temporal_value = 
         source->begin[source->current_word] & mask;
 
