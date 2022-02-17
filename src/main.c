@@ -3,9 +3,9 @@
 #include "main.h"
 #include "bitfieldstreamer.h"
 
-int main(int argc, char** argv)
+int main(int argc, char **argv)
 {
-    return procesado(argc,argv);
+    return procesado(argc, argv);
 }
 
 #define SIZE_VAL0 1
@@ -18,37 +18,36 @@ int main(int argc, char** argv)
 
 const int BUFFER_SIZE = 5;
 
-const unsigned char PRUEBA_FIELDS_BITS [] ={
+const unsigned char PRUEBA_FIELDS_BITS[] = {
     SIZE_VAL0,
     SIZE_VAL1,
     SIZE_VAL2,
     SIZE_VAL3,
     SIZE_VAL4,
     SIZE_VAL5,
-    SIZE_VAL6
-};
+    SIZE_VAL6};
 
 struct prueba_fields
 {
-    unsigned char val0    :SIZE_VAL0;
-    unsigned char val1    :SIZE_VAL1;
-    unsigned char val2    :SIZE_VAL2;
-    unsigned char val3    :SIZE_VAL3;
-    unsigned int  val4    :SIZE_VAL4;
-    unsigned int  val5    :SIZE_VAL5;
-    unsigned int  val6    :SIZE_VAL6;
+    unsigned char val0 : SIZE_VAL0;
+    unsigned char val1 : SIZE_VAL1;
+    unsigned char val2 : SIZE_VAL2;
+    unsigned char val3 : SIZE_VAL3;
+    unsigned int val4 : SIZE_VAL4;
+    unsigned int val5 : SIZE_VAL5;
+    unsigned int val6 : SIZE_VAL6;
 };
 
-void print_struct_values(struct prueba_fields const * const pf)
+void print_struct_values(struct prueba_fields const *const pf)
 {
     printf("Struct Values\n");
-    printf("SV 0 Value: %d\n",pf->val0);
-    printf("SV 1 Value: %d\n",pf->val1);
-    printf("SV 2 Value: %d\n",pf->val2);
-    printf("SV 3 Value: %d\n",pf->val3);
-    printf("SV 4 Value: %d\n",pf->val4);
-    printf("SV 5 Value: %d\n",pf->val5);
-    printf("SV 6 Value: %d\n",pf->val6);
+    printf("SV 0 Value: %d\n", pf->val0);
+    printf("SV 1 Value: %d\n", pf->val1);
+    printf("SV 2 Value: %d\n", pf->val2);
+    printf("SV 3 Value: %d\n", pf->val3);
+    printf("SV 4 Value: %d\n", pf->val4);
+    printf("SV 5 Value: %d\n", pf->val5);
+    printf("SV 6 Value: %d\n", pf->val6);
 }
 
 void print_by_char_hex(WORD_TYPE const val)
@@ -56,48 +55,46 @@ void print_by_char_hex(WORD_TYPE const val)
     printf("0x%02x\n", val);
 }
 
-    void print_buffer(int const size, WORD_TYPE const * const buffer)
+void print_buffer(int const size, WORD_TYPE const *const buffer)
 {
-    WORD_TYPE const * buff_itr = buffer;
+    WORD_TYPE const *buff_itr = buffer;
     int i = 0;
     printf("\n");
     printf("Buffer\n");
-    for(i=0;i<size;i++)
+    for (i = 0; i < size; i++)
     {
         print_by_char_hex(*buff_itr++);
     }
 }
 
 void bitfieldstream_write_bitfieldvalues(
-    struct bitfieldstream * const bfs_p,
-    struct prueba_fields const * const pf
-)
+    struct bitfieldstream *const bfs_p,
+    struct prueba_fields const *const pf)
 {
     unsigned int temporary;
     print_buffer(BUFFER_SIZE, bfs_p->begin);
     write_word_bitfieldstream(bfs_p, SIZE_VAL0, pf->val0);
     print_buffer(BUFFER_SIZE, bfs_p->begin);
-    write_word_bitfieldstream(bfs_p, SIZE_VAL1,pf->val1);
+    write_word_bitfieldstream(bfs_p, SIZE_VAL1, pf->val1);
     print_buffer(BUFFER_SIZE, bfs_p->begin);
-    write_word_bitfieldstream(bfs_p, SIZE_VAL2,pf->val2);
+    write_word_bitfieldstream(bfs_p, SIZE_VAL2, pf->val2);
     print_buffer(BUFFER_SIZE, bfs_p->begin);
-    write_word_bitfieldstream(bfs_p, SIZE_VAL3,pf->val3);
+    write_word_bitfieldstream(bfs_p, SIZE_VAL3, pf->val3);
     print_buffer(BUFFER_SIZE, bfs_p->begin);
     temporary = pf->val4;
-    write_bitfieldstream(bfs_p, SIZE_VAL4,(WORD_TYPE*)&temporary);
+    write_bitfieldstream(bfs_p, SIZE_VAL4, (WORD_TYPE *)&temporary);
     print_buffer(BUFFER_SIZE, bfs_p->begin);
     temporary = pf->val5;
-    write_bitfieldstream(bfs_p, SIZE_VAL5,(WORD_TYPE*)&temporary);
+    write_bitfieldstream(bfs_p, SIZE_VAL5, (WORD_TYPE *)&temporary);
     print_buffer(BUFFER_SIZE, bfs_p->begin);
     temporary = pf->val6;
-    write_bitfieldstream(bfs_p, SIZE_VAL6,(WORD_TYPE*)&temporary);
+    write_bitfieldstream(bfs_p, SIZE_VAL6, (WORD_TYPE *)&temporary);
     print_buffer(BUFFER_SIZE, bfs_p->begin);
 }
 
 void bitfieldstream_read_bitfieldvalues(
-    struct bitfieldstream * const bfsr_p,
-    struct prueba_fields * const pf
-)
+    struct bitfieldstream *const bfsr_p,
+    struct prueba_fields *const pf)
 {
     unsigned int temporary;
     temporary = 0;
@@ -145,11 +142,11 @@ void bitfieldstream_read_bitfieldvalues(
 }
 
 int procesado(int argc __attribute__((unused)),
-    char** argv __attribute__((unused)))
+              char **argv __attribute__((unused)))
 {
     WORD_TYPE buffer[BUFFER_SIZE];
-    struct bitfieldstream bfs,*bfs_p;
-    struct bitfieldstream bfsr,*bfsr_p;
+    struct bitfieldstream bfs, *bfs_p;
+    struct bitfieldstream bfsr, *bfsr_p;
     struct prueba_fields pf = {
         .val0 = 1,
         .val1 = 6,
@@ -157,19 +154,18 @@ int procesado(int argc __attribute__((unused)),
         .val3 = 7,
         .val4 = 3900,
         .val5 = 195,
-        .val6 = 330
-    };
+        .val6 = 330};
     struct prueba_fields pf_read;
-    memset(buffer,0x00,sizeof(buffer));
-    bfs = (struct bitfieldstream) {.begin = NULL, .bit_size = 0};
+    memset(buffer, 0x00, sizeof(buffer));
+    bfs = (struct bitfieldstream){.begin = NULL, .bit_size = 0};
     bfs_p = &bfs;
-    init_bitfieldstream(bfs_p,BUFFER_SIZE,buffer);
+    init_bitfieldstream(bfs_p, BUFFER_SIZE, buffer);
     bfsr_p = &bfsr;
     init_bitfieldstream_notclean(bfsr_p, BUFFER_SIZE, buffer);
-    printf("Inicializado %d\n",bfs_p->bit_size);
+    printf("Inicializado %d\n", bfs_p->bit_size);
 
-    bitfieldstream_write_bitfieldvalues(bfs_p,&pf);
-    bitfieldstream_read_bitfieldvalues(bfsr_p,&pf_read);
+    bitfieldstream_write_bitfieldvalues(bfs_p, &pf);
+    bitfieldstream_read_bitfieldvalues(bfsr_p, &pf_read);
 
     print_struct_values(&pf);
     print_struct_values(&pf_read);
