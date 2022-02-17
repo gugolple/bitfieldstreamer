@@ -4,6 +4,7 @@
 #include "main.h"
 #include "bitfieldstreamer.h"
 
+
 int main(int argc, char **argv)
 {
     return procesado(argc, argv);
@@ -17,7 +18,7 @@ int main(int argc, char **argv)
 #define SIZE_VAL5 8
 #define SIZE_VAL6 11
 
-const int BUFFER_SIZE = 5;
+#define BUFFER_SIZE 5
 
 const unsigned char PRUEBA_FIELDS_BITS[] = {
     SIZE_VAL0,
@@ -199,8 +200,7 @@ void bitfieldstream_read_bitfieldvalues(
     pf->val6 = temporary;
 }
 
-int procesado(int argc __attribute__((unused)),
-              char **argv __attribute__((unused)))
+void prueba_basica()
 {
     enum BITFIELDSTREAM_RESULT result = OK;
     WORD_TYPE buffer[BUFFER_SIZE];
@@ -233,5 +233,72 @@ int procesado(int argc __attribute__((unused)),
 
     prueba_fields_assert(&pf,&pf_read);
 
+}
+
+void prueba_data_array()
+{
+#define BUFFER_SIZE 5
+#define AMOUNT_FIELDS 7
+#define MAX_WORDS 4
+    int i;
+    const int bit_values[AMOUNT_FIELDS] = 
+    { 1, 6, 0, 7,3900,195,330};
+
+    const int bit_sizes[AMOUNT_FIELDS] = 
+        {1,3,2,3,12,8,11};
+
+    WORD_TYPE buffer[BUFFER_SIZE] = {0};
+
+    WORD_TYPE storage[AMOUNT_FIELDS][MAX_WORDS];
+    WORD_TYPE storager[AMOUNT_FIELDS][MAX_WORDS];
+
+    struct bit_field_data bfd[AMOUNT_FIELDS];
+    struct bit_field_data bfdr[AMOUNT_FIELDS];
+
+    struct bit_field_data_array bfda = 
+        {.size = AMOUNT_FIELDS, .bitfields = bfd};
+    struct bit_field_data_array bfdar = 
+        {.size = AMOUNT_FIELDS, .bitfields = bfdr};
+
+    struct bitfieldstream bfs = {0};
+    struct bitfieldstream bfsr = {0};
+
+    printf("\n");
+    printf("Advanced copy\n");
+    
+    init_bitfieldstream(&bfs,BUFFER_SIZE,buffer);
+    init_bitfieldstream(&bfsr,BUFFER_SIZE,buffer);
+
+    init_bit_field_data_array(&bfda,AMOUNT_FIELDS,bfd);
+    init_bit_field_data_array(&bfdar,AMOUNT_FIELDS,bfdr);
+
+    for(i=0;i<AMOUNT_FIELDS;i++)
+    {
+        /* Set the buffers */
+        set_bit_field_data(&bfdar.bitfields[i],MAX_WORDS*WORD_SIZE,storager[i]);
+        clean_bit_field_data(&bfdar.bitfields[i],0);
+        set_bit_field_data(&bfdar.bitfields[i],bit_sizes[i],storager[i]);
+        /* Set the buffers */
+        set_bit_field_data(&bfda.bitfields[i],bit_sizes[i],storage[i]);
+        clean_bit_field_data(&bfda.bitfields[i],0);
+        copy_to_bit_field_data(&bfda.bitfields[i],bit_sizes[i],
+            (WORD_TYPE*)&bit_values[i]);
+    }
+
+    write_bitfieldstream_data_array(&bfs,&bfda);
+    print_buffer(BUFFER_SIZE,buffer);
+    read_bitfieldstream_data_array(&bfsr,&bfdar);
+    printf("\nValues Read\n");
+    for(i=0;i<AMOUNT_FIELDS;i++)
+    {
+        printf("Val id: %d val: %d\n",i,*(int*)bfdar.bitfields[i].data);
+    }
+}
+
+int procesado(int argc __attribute__((unused)),
+              char **argv __attribute__((unused)))
+{
+    prueba_basica();
+    prueba_data_array();
     return 0;
 }
