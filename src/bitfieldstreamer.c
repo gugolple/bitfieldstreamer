@@ -194,7 +194,7 @@ RESULT init_bitfieldstream_notclean(
 {
     RESULT result = OK;
     int const bit_size = buffer_size * WORD_SIZE;
-    init_validate(bfs, bit_size, buffer);
+    result = init_validate(bfs, bit_size, buffer);
     return result;
 }
 
