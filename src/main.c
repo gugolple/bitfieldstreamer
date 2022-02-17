@@ -296,7 +296,8 @@ void prueba_data_array()
         data = *(unsigned int*)bfdar.bitfields[i].data;
         compare_result = (bit_values[i] == data);
         compare_total += compare_result;
-        printf("Val id: %d val: %d\n",i,data);
+        printf("Val id: %d size: %2d val: %4d expected: %4d\n",
+            i,bfdar.bitfields[i].bit_size,data,bit_values[i]);
     }
     printf("\nResult %d\n",compare_total==AMOUNT_FIELDS);
 }
