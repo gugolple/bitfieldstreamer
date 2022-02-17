@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <string.h>
+#include <assert.h>
 #include "main.h"
 #include "bitfieldstreamer.h"
 
@@ -37,6 +38,57 @@ struct prueba_fields
     unsigned int val5 : SIZE_VAL5;
     unsigned int val6 : SIZE_VAL6;
 };
+
+int prueba_fields_assert(
+    struct prueba_fields const * const s1,
+    struct prueba_fields const * const s2
+)
+{
+    int errors = 0;
+    assert(s1->val0 == s2->val0);
+    assert(s1->val1 == s2->val1);
+    assert(s1->val2 == s2->val2);
+    assert(s1->val3 == s2->val3);
+    assert(s1->val4 == s2->val4);
+    assert(s1->val5 == s2->val5);
+    assert(s1->val6 == s2->val6);
+    if(s1->val0 != s2->val0)
+    {
+        printf("val0 differ %d %d\n",s1->val0,s2->val0);
+        errors++;
+    }
+    if(s1->val1 != s2->val1)
+    {
+        printf("val1 differ %d %d\n",s1->val1,s2->val1);
+        errors++;
+    }
+    if(s1->val2 != s2->val2)
+    {
+        printf("val2 differ %d %d\n",s1->val2,s2->val2);
+        errors++;
+    }
+    if(s1->val3 != s2->val3)
+    {
+        printf("val3 differ %d %d\n",s1->val3,s2->val3);
+        errors++;
+    }
+    if(s1->val4 != s2->val4)
+    {
+        printf("val4 differ %d %d\n",s1->val4,s2->val4);
+        errors++;
+    }
+    if(s1->val5 != s2->val5)
+    {
+        printf("val5 differ %d %d\n",s1->val5,s2->val5);
+        errors++;
+    }
+    if(s1->val6 != s2->val6)
+    {
+        printf("val6 differ %d %d\n",s1->val6,s2->val6);
+        errors++;
+    }
+    return errors;
+}
 
 void print_struct_values(struct prueba_fields const *const pf)
 {
@@ -160,12 +212,15 @@ int procesado(int argc __attribute__((unused)),
     bfs = (struct bitfieldstream){.begin = NULL, .bit_size = 0};
     bfs_p = &bfs;
     init_bitfieldstream(bfs_p, BUFFER_SIZE, buffer);
+    bfsr = (struct bitfieldstream){0};
     bfsr_p = &bfsr;
     init_bitfieldstream_notclean(bfsr_p, BUFFER_SIZE, buffer);
     printf("Inicializado %d\n", bfs_p->bit_size);
 
     bitfieldstream_write_bitfieldvalues(bfs_p, &pf);
     bitfieldstream_read_bitfieldvalues(bfsr_p, &pf_read);
+
+
 
     print_struct_values(&pf);
     print_struct_values(&pf_read);
