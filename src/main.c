@@ -45,6 +45,7 @@ int prueba_fields_assert(
 )
 {
     int errors = 0;
+    printf("\n");
     assert(s1->val0 == s2->val0);
     assert(s1->val1 == s2->val1);
     assert(s1->val2 == s2->val2);
@@ -96,6 +97,7 @@ int prueba_fields_assert(
 
 void print_struct_values(struct prueba_fields const *const pf)
 {
+    printf("\n");
     printf("Struct Values\n");
     printf("SV 0 Value: %d\n", pf->val0);
     printf("SV 1 Value: %d\n", pf->val1);
