@@ -16,7 +16,7 @@ int min(int const val1, int const val2)
 
 /* Checks if the BITFIELDSTREAM is EMPTY 
  */
-void assert_bitfieldstream_empty(struct bitfieldstream const * const bfs)
+void assert_bitfieldstream_empty(struct bitfieldstream const * const bfs __attribute__((unused)))
 {
     assert(bfs->begin==NULL); /* Warn about possible memory leaks */
     assert(bfs->bit_size==0);
@@ -27,7 +27,7 @@ void assert_bitfieldstream_empty(struct bitfieldstream const * const bfs)
 /* Checks if the BITFIELDSTREAM has been initialized
  */
 void assert_bitfieldstream_valid(
-    struct bitfieldstream const * const bfs)
+    struct bitfieldstream const * const bfs __attribute__((unused)))
 {
     /* Warn about possible errors */
     assert(bfs->begin != NULL); 
@@ -90,8 +90,8 @@ WORD_TYPE generate_mask(unsigned int const size, unsigned int const start)
 
 void init_assert(
     struct bitfieldstream * const bfs,
-    int const buffer_size_bits,
-    WORD_TYPE* buffer)
+    int const buffer_size_bits __attribute__((unused)),
+    WORD_TYPE* buffer __attribute__((unused)))
 {
     assert_bitfieldstream_empty(bfs);
     assert(buffer_size_bits > 0);
