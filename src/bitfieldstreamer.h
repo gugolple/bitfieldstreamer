@@ -10,6 +10,9 @@ change.
 #define WORD_TYPE unsigned char
 #define WORD_SIZE 8
 
+/* UNDEFINE or COMMENT to disable ASSERT at init of struct */
+#define INIT_ASSERT 1
+
 /* POSSIBLE RETURNS */
 /* #define RESULT_ERROR    0
  * #define RESULT_OK       1

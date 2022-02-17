@@ -181,6 +181,9 @@ RESULT init_bitfieldstream(
     RESULT result = OK;
     int const bit_size = buffer_size * WORD_SIZE;
     result = init_assert(bfs, bit_size, buffer);
+#if defined(INIT_ASSERT)
+    assert(result == OK);
+#endif
     return result;
 }
 
@@ -195,6 +198,9 @@ RESULT init_bitfieldstream_notclean(
     RESULT result = OK;
     int const bit_size = buffer_size * WORD_SIZE;
     result = init_validate(bfs, bit_size, buffer);
+#if defined(INIT_ASSERT)
+    assert(result == OK);
+#endif
     return result;
 }
 
