@@ -94,6 +94,10 @@ enum BITFIELDSTREAM_RESULT init_bitfieldstream_notclean(
     int const buffer_size,
     WORD_TYPE *buffer);
 
+/* Move to begining to loop again */
+enum BITFIELDSTREAM_RESULT reset_bitfieldstream(
+    struct bitfieldstream *const bfs);
+
 /* Write operations do not modify buffer */
 enum BITFIELDSTREAM_RESULT write_bitfieldstream(
     struct bitfieldstream *const bfs,

@@ -241,10 +241,11 @@ void prueba_data_array()
 #define AMOUNT_FIELDS 7
 #define MAX_WORDS 4
     int i;
-    const int bit_values[AMOUNT_FIELDS] = 
+    unsigned int data, compare_result,compare_total;
+    const unsigned int bit_values[AMOUNT_FIELDS] = 
     { 1, 6, 0, 7,3900,195,330};
 
-    const int bit_sizes[AMOUNT_FIELDS] = 
+    const unsigned int bit_sizes[AMOUNT_FIELDS] = 
         {1,3,2,3,12,8,11};
 
     WORD_TYPE buffer[BUFFER_SIZE] = {0};
@@ -289,10 +290,15 @@ void prueba_data_array()
     print_buffer(BUFFER_SIZE,buffer);
     read_bitfieldstream_data_array(&bfsr,&bfdar);
     printf("\nValues Read\n");
+    compare_total = 0;
     for(i=0;i<AMOUNT_FIELDS;i++)
     {
-        printf("Val id: %d val: %d\n",i,*(int*)bfdar.bitfields[i].data);
+        data = *(unsigned int*)bfdar.bitfields[i].data;
+        compare_result = (bit_values[i] == data);
+        compare_total += compare_result;
+        printf("Val id: %d val: %d\n",i,data);
     }
+    printf("\nResult %d\n",compare_total==AMOUNT_FIELDS);
 }
 
 int procesado(int argc __attribute__((unused)),

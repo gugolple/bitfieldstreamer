@@ -64,6 +64,20 @@ RESULT assert_bitfieldstream_valid(
     return result;
 }
 
+RESULT reset_bitfieldstream(
+    struct bitfieldstream *const bfs)
+{
+    RESULT result = OK;
+    result = assert_bitfieldstream_valid(bfs);
+    if(result == OK)
+    {
+        bfs->current_bit=0;
+        bfs->current_word=0;
+    }
+    return result;
+
+}
+
 /* Calculates the TOTAL amount of available bits*/
 int remaining_bits(struct bitfieldstream const *const bfs)
 {
@@ -209,10 +223,10 @@ RESULT init_bitfieldstream_notclean(
  */
 void advance_bits_bitfieldstream(
     struct bitfieldstream *const source,
-    int const bit_count)
+    unsigned int const bit_count)
 {
-    int new_current_bit = (source->current_bit + bit_count);
-    int new_current_word = source->current_word;
+    unsigned int new_current_bit = (source->current_bit + bit_count);
+    unsigned int new_current_word = source->current_word;
     assert(new_current_bit <= WORD_SIZE);
     if (new_current_bit == WORD_SIZE)
     {
