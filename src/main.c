@@ -3,7 +3,7 @@
 #include <assert.h>
 #include "main.h"
 #include "bitfieldstreamer.h"
-
+#include "bitfieldstreamer_array.h"
 
 int main(int argc, char **argv)
 {
@@ -41,9 +41,8 @@ struct prueba_fields
 };
 
 int prueba_fields_assert(
-    struct prueba_fields const * const s1,
-    struct prueba_fields const * const s2
-)
+    struct prueba_fields const *const s1,
+    struct prueba_fields const *const s2)
 {
     int errors = 0;
     printf("\n");
@@ -54,42 +53,42 @@ int prueba_fields_assert(
     assert(s1->val4 == s2->val4);
     assert(s1->val5 == s2->val5);
     assert(s1->val6 == s2->val6);
-    if(s1->val0 != s2->val0)
+    if (s1->val0 != s2->val0)
     {
-        printf("val0 differ %d %d\n",s1->val0,s2->val0);
+        printf("val0 differ %d %d\n", s1->val0, s2->val0);
         errors++;
     }
-    if(s1->val1 != s2->val1)
+    if (s1->val1 != s2->val1)
     {
-        printf("val1 differ %d %d\n",s1->val1,s2->val1);
+        printf("val1 differ %d %d\n", s1->val1, s2->val1);
         errors++;
     }
-    if(s1->val2 != s2->val2)
+    if (s1->val2 != s2->val2)
     {
-        printf("val2 differ %d %d\n",s1->val2,s2->val2);
+        printf("val2 differ %d %d\n", s1->val2, s2->val2);
         errors++;
     }
-    if(s1->val3 != s2->val3)
+    if (s1->val3 != s2->val3)
     {
-        printf("val3 differ %d %d\n",s1->val3,s2->val3);
+        printf("val3 differ %d %d\n", s1->val3, s2->val3);
         errors++;
     }
-    if(s1->val4 != s2->val4)
+    if (s1->val4 != s2->val4)
     {
-        printf("val4 differ %d %d\n",s1->val4,s2->val4);
+        printf("val4 differ %d %d\n", s1->val4, s2->val4);
         errors++;
     }
-    if(s1->val5 != s2->val5)
+    if (s1->val5 != s2->val5)
     {
-        printf("val5 differ %d %d\n",s1->val5,s2->val5);
+        printf("val5 differ %d %d\n", s1->val5, s2->val5);
         errors++;
     }
-    if(s1->val6 != s2->val6)
+    if (s1->val6 != s2->val6)
     {
-        printf("val6 differ %d %d\n",s1->val6,s2->val6);
+        printf("val6 differ %d %d\n", s1->val6, s2->val6);
         errors++;
     }
-    if(errors == 0)
+    if (errors == 0)
     {
         printf("Equal Structs\n");
     }
@@ -219,7 +218,7 @@ void prueba_basica()
     bfs = (struct bitfieldstream){0};
     bfs_p = &bfs;
     result = init_bitfieldstream(bfs_p, BUFFER_SIZE, buffer);
-    printf("RESULT INIT %d\n",result);
+    printf("RESULT INIT %d\n", result);
     bfsr = (struct bitfieldstream){0};
     bfsr_p = &bfsr;
     init_bitfieldstream_notclean(bfsr_p, BUFFER_SIZE, buffer);
@@ -231,8 +230,7 @@ void prueba_basica()
     print_struct_values(&pf);
     print_struct_values(&pf_read);
 
-    prueba_fields_assert(&pf,&pf_read);
-
+    prueba_fields_assert(&pf, &pf_read);
 }
 
 void prueba_data_array()
@@ -241,12 +239,12 @@ void prueba_data_array()
 #define AMOUNT_FIELDS 7
 #define MAX_WORDS 4
     int i;
-    unsigned int data, compare_result,compare_total;
-    const unsigned int bit_values[AMOUNT_FIELDS] = 
-    { 1, 6, 0, 7,3900,195,330};
+    unsigned int data, compare_result, compare_total;
+    const unsigned int bit_values[AMOUNT_FIELDS] =
+        {1, 6, 0, 7, 3900, 195, 330};
 
-    const unsigned int bit_sizes[AMOUNT_FIELDS] = 
-        {1,3,2,3,12,8,11};
+    const unsigned int bit_sizes[AMOUNT_FIELDS] =
+        {1, 3, 2, 3, 12, 8, 11};
 
     WORD_TYPE buffer[BUFFER_SIZE] = {0};
 
@@ -256,9 +254,9 @@ void prueba_data_array()
     struct bit_field_data bfd[AMOUNT_FIELDS];
     struct bit_field_data bfdr[AMOUNT_FIELDS];
 
-    struct bit_field_data_array bfda = 
+    struct bit_field_data_array bfda =
         {.size = AMOUNT_FIELDS, .bitfields = bfd};
-    struct bit_field_data_array bfdar = 
+    struct bit_field_data_array bfdar =
         {.size = AMOUNT_FIELDS, .bitfields = bfdr};
 
     struct bitfieldstream bfs = {0};
@@ -266,40 +264,40 @@ void prueba_data_array()
 
     printf("\n");
     printf("Advanced copy\n");
-    
-    init_bitfieldstream(&bfs,BUFFER_SIZE,buffer);
-    init_bitfieldstream(&bfsr,BUFFER_SIZE,buffer);
 
-    init_bit_field_data_array(&bfda,AMOUNT_FIELDS,bfd);
-    init_bit_field_data_array(&bfdar,AMOUNT_FIELDS,bfdr);
+    init_bitfieldstream(&bfs, BUFFER_SIZE, buffer);
+    init_bitfieldstream(&bfsr, BUFFER_SIZE, buffer);
 
-    for(i=0;i<AMOUNT_FIELDS;i++)
+    init_bit_field_data_array(&bfda, AMOUNT_FIELDS, bfd);
+    init_bit_field_data_array(&bfdar, AMOUNT_FIELDS, bfdr);
+
+    for (i = 0; i < AMOUNT_FIELDS; i++)
     {
         /* Set the buffers */
-        set_bit_field_data(&bfdar.bitfields[i],MAX_WORDS*WORD_SIZE,storager[i]);
-        clean_bit_field_data(&bfdar.bitfields[i],0);
-        set_bit_field_data(&bfdar.bitfields[i],bit_sizes[i],storager[i]);
+        set_bit_field_data(&bfdar.bitfields[i], MAX_WORDS * WORD_SIZE, storager[i]);
+        clean_bit_field_data(&bfdar.bitfields[i], 0);
+        set_bit_field_data(&bfdar.bitfields[i], bit_sizes[i], storager[i]);
         /* Set the buffers */
-        set_bit_field_data(&bfda.bitfields[i],bit_sizes[i],storage[i]);
-        clean_bit_field_data(&bfda.bitfields[i],0);
-        copy_to_bit_field_data(&bfda.bitfields[i],bit_sizes[i],
-            (WORD_TYPE*)&bit_values[i]);
+        set_bit_field_data(&bfda.bitfields[i], bit_sizes[i], storage[i]);
+        clean_bit_field_data(&bfda.bitfields[i], 0);
+        copy_to_bit_field_data(&bfda.bitfields[i], bit_sizes[i],
+                               (WORD_TYPE *)&bit_values[i]);
     }
 
-    write_bitfieldstream_data_array(&bfs,&bfda);
-    print_buffer(BUFFER_SIZE,buffer);
-    read_bitfieldstream_data_array(&bfsr,&bfdar);
+    write_bitfieldstream_data_array(&bfs, &bfda);
+    print_buffer(BUFFER_SIZE, buffer);
+    read_bitfieldstream_data_array(&bfsr, &bfdar);
     printf("\nValues Read\n");
     compare_total = 0;
-    for(i=0;i<AMOUNT_FIELDS;i++)
+    for (i = 0; i < AMOUNT_FIELDS; i++)
     {
-        data = *(unsigned int*)bfdar.bitfields[i].data;
+        data = *(unsigned int *)bfdar.bitfields[i].data;
         compare_result = (bit_values[i] == data);
         compare_total += compare_result;
         printf("Val id: %d size: %2d val: %4d expected: %4d\n",
-            i,bfdar.bitfields[i].bit_size,data,bit_values[i]);
+               i, bfdar.bitfields[i].bit_size, data, bit_values[i]);
     }
-    printf("\nResult %d\n",compare_total==AMOUNT_FIELDS);
+    printf("\nResult %d\n", compare_total == AMOUNT_FIELDS);
 }
 
 int procesado(int argc __attribute__((unused)),

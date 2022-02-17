@@ -19,19 +19,19 @@ int min(int const val1, int const val2)
 RESULT assert_bitfieldstream_empty(struct bitfieldstream const *const bfs)
 {
     RESULT result = OK;
-    if(bfs->begin != NULL)
+    if (bfs->begin != NULL)
     {
         result = ERROR;
     }
-    if(bfs->bit_size != 0)
+    if (bfs->bit_size != 0)
     {
         result = ERROR;
     }
-    if(bfs->current_bit != 0)
+    if (bfs->current_bit != 0)
     {
         result = ERROR;
     }
-    if(bfs->current_word != 0)
+    if (bfs->current_word != 0)
     {
         result = ERROR;
     }
@@ -45,19 +45,19 @@ RESULT assert_bitfieldstream_valid(
 {
     RESULT result = OK;
     /* Warn about possible errors */
-    if(bfs->begin == NULL)
+    if (bfs->begin == NULL)
     {
         result = ERROR;
     }
-    if(bfs->bit_size <= 0)
+    if (bfs->bit_size <= 0)
     {
         result = ERROR;
     }
-    if(bfs->bit_size <= (bfs->current_word * WORD_SIZE))
+    if (bfs->bit_size <= (bfs->current_word * WORD_SIZE))
     {
         result = ERROR;
     }
-    if(bfs->current_bit > WORD_SIZE)
+    if (bfs->current_bit > WORD_SIZE)
     {
         result = ERROR;
     }
@@ -69,13 +69,12 @@ RESULT reset_bitfieldstream(
 {
     RESULT result = OK;
     result = assert_bitfieldstream_valid(bfs);
-    if(result == OK)
+    if (result == OK)
     {
-        bfs->current_bit=0;
-        bfs->current_word=0;
+        bfs->current_bit = 0;
+        bfs->current_word = 0;
     }
     return result;
-
 }
 
 /* Calculates the TOTAL amount of available bits*/
@@ -147,23 +146,23 @@ RESULT init_validate(
     WORD_TYPE *buffer)
 {
     RESULT result = OK;
-    if(result == OK)
+    if (result == OK)
     {
-        if(buffer_size_bits <= 0)
+        if (buffer_size_bits <= 0)
         {
             result = ERROR;
         }
     }
-    if(result == OK)
+    if (result == OK)
     {
-        if(buffer == NULL)
+        if (buffer == NULL)
         {
             result = ERROR;
         }
     }
-    if(result == OK)
+    if (result == OK)
     {
-        init_set(bfs,buffer_size_bits,buffer);
+        init_set(bfs, buffer_size_bits, buffer);
     }
     return result;
 }
@@ -175,7 +174,7 @@ RESULT init_assert(
 {
     RESULT result = OK;
     result = assert_bitfieldstream_empty(bfs);
-    if(result == OK)
+    if (result == OK)
     {
         result = init_validate(bfs, buffer_size_bits, buffer);
     }
@@ -340,13 +339,13 @@ RESULT memory_copy_bitfieldstream(
 
     /* Insure valid streams */
     result = assert_bitfieldstream_valid(source);
-    if(result == OK)
+    if (result == OK)
     {
         result = assert_bitfieldstream_valid(dest);
     }
-    if(result == OK)
+    if (result == OK)
     {
-        if(!(bit_count > 0))
+        if (!(bit_count > 0))
         {
             result = ERROR;
         }
@@ -394,7 +393,7 @@ RESULT write_bitfieldstream(
     local_bfs = (struct bitfieldstream){0};
     result = init_assert(local_bfs_p, bit_count, buffer);
 
-    if(result == OK)
+    if (result == OK)
     {
         result = memory_copy_bitfieldstream(local_bfs_p, bfs, bit_count);
     }
@@ -428,253 +427,9 @@ RESULT read_bitfieldstream(
     local_bfs = (struct bitfieldstream){0};
     result = init_assert(local_bfs_p, bit_count, buffer);
 
-    if(result == OK)
+    if (result == OK)
     {
         result = memory_copy_bitfieldstream(bfs, local_bfs_p, bit_count);
-    }
-    return result;
-}
-
-RESULT validate_bitfieldstream_data(
-    struct bit_field_data *const bfd
-)
-{
-    RESULT result = OK;
-    if(bfd->data == NULL)
-    {
-        result = ERROR;
-    }
-    if(result == OK)
-    {
-        if(bfd->bit_size == 0)
-        {
-            result = ERROR;
-        }
-    }
-    return result;
-}
-
-RESULT write_bitfieldstream_data(
-    struct bitfieldstream *const bfs,
-    struct bit_field_data *const bfd
-    )
-{
-    RESULT result = ERROR;
-    result = write_bitfieldstream(bfs,bfd->bit_size,bfd->data);
-    return result;
-}
-
-RESULT read_bitfieldstream_data(
-    struct bitfieldstream *const bfs,
-    struct bit_field_data* const bfd)
-{
-    RESULT result = ERROR;
-    result = read_bitfieldstream(bfs,bfd->bit_size,bfd->data);
-    return result;
-}
-
-/* Due to much of the logic shared except the WRITE/READ call
- * it has been resolved with a function pointer to the
- * appropiated call.
- */
-
-RESULT process_bitfieldstream_data_array(
-    struct bitfieldstream *const bfs,
-    struct bit_field_data_array const * const bfda,
-    RESULT (*process)(
-        struct bitfieldstream *const bfs,
-        struct bit_field_data *const bfd
-    )
-)
-{
-    RESULT result = OK;
-    struct bit_field_data *current_data;
-    unsigned int i;
-#define DEBUG_LOOP
-#undef DEBUG_LOOP
-#ifdef DEBUG_LOOP
-    unsigned int j,BYTE_SIZE;
-#endif
-    if(bfda->size>0)
-    {
-        current_data = bfda->bitfields;
-        for(
-            i=0;
-            i<bfda->size && result == OK;
-            i++,current_data++)
-        {
-#ifdef DEBUG_LOOP
-            /* To debug temporarily */
-            BYTE_SIZE = (int)floor(current_data->bit_size/8)+1;
-            printf("Iter %d, bits %d data:",i, current_data->bit_size);
-            for(j=0;j<BYTE_SIZE;j++)
-            {
-                printf(" %d",current_data->data[j]);
-            }
-            printf("\n");
-#endif
-            result = (*process)(bfs, current_data);
-        }
-    }else{
-        /* Error bad formatted bit_field_data_array */
-        result = ERROR;
-    }
-    return result;
-}
-
-RESULT write_bitfieldstream_data_array(
-    struct bitfieldstream *const bfs,
-    struct bit_field_data_array const * const bfda
-    )
-{
-    RESULT result = ERROR;
-    result = process_bitfieldstream_data_array(bfs,bfda,write_bitfieldstream_data);
-    return result;
-}
-
-RESULT read_bitfieldstream_data_array(
-    struct bitfieldstream *const bfs,
-    struct bit_field_data_array * const bfda)
-{
-    RESULT result = ERROR;
-    result = process_bitfieldstream_data_array(bfs,bfda,read_bitfieldstream_data);
-    return result;
-}
-
-RESULT copy_bit_field_data(
-    struct bit_field_data * const source,
-    struct bit_field_data * const dest,
-    unsigned int BIT_SIZE 
-)
-{
-    int const BYTE_SIZE = (int)floor(BIT_SIZE/8)+1;
-    RESULT result = OK;
-    result = validate_bitfieldstream_data(source);
-    result = validate_bitfieldstream_data(dest);
-    if(result == OK)
-    {
-        if(source->bit_size==0 || dest->bit_size==0)
-        {
-            result = ERROR;
-        }
-    }
-    if(result == OK)
-    {
-        memcpy(dest->data,source->data,BYTE_SIZE);
-    }
-    return result;
-}
-
-
-/* Clean the contents of the struct for reuse */
-RESULT clean_bit_field_data(
-    struct bit_field_data * const bfd, int const value)
-{
-    RESULT result = OK;
-    int const BYTE_SIZE = (int)floor(bfd->bit_size/8)+1;
-    result = validate_bitfieldstream_data(bfd);
-    if(result == OK)
-    {
-        if(bfd->bit_size>0)
-        {
-            memset(bfd->data,value,BYTE_SIZE);
-        }
-    }
-    return result;
-}
-
-/* Clean the contents of the array for reuse */
-void clean_bit_field_data_array(struct bit_field_data_array * const bfda)
-{
-    unsigned int i = 0;
-    struct bit_field_data * bfd_p = bfda->bitfields;
-    for(
-        i=0;
-        i<bfda->size;
-        i++,bfd_p++
-    )
-    {
-        clean_bit_field_data(bfd_p,0);
-    }
-}
-
-RESULT set_bit_field_data(struct bit_field_data * const bfd,
-    unsigned int bit_size,
-    WORD_TYPE * const data)
-{
-    RESULT result = ERROR;
-    if(data != NULL)
-    {
-        result = OK;
-    }
-    if(result == OK)
-    {
-        if(bit_size == 0)
-        {
-            result = ERROR;
-        }
-    }
-    if(result == OK)
-    {
-        bfd->bit_size = bit_size;
-        bfd->data = data;
-        result = OK;
-    }
-    return result;
-}
-
-RESULT init_bit_field_data_array(struct bit_field_data_array * const bfda,
-    unsigned int AMOUNT,
-    struct bit_field_data * const bfd_a)
-{
-    RESULT result = OK;
-    if(AMOUNT == 0)
-    {
-        result = ERROR;
-    }
-    if(result==OK)
-    {
-        if(bfd_a==NULL)
-        {
-            result = ERROR;
-        }
-    }
-    if(result == OK)
-    {
-        bfda->size = AMOUNT;
-        bfda->bitfields = bfd_a;
-    }
-    return result;
-}
-
-/* Copy data to BIT_FIELD_DATA */
-RESULT copy_to_bit_field_data(
-    struct bit_field_data * const bfd,
-    unsigned int BIT_SIZE,
-    WORD_TYPE * const data)
-{
-    RESULT result = OK;
-    struct bit_field_data other = {0};
-    result = set_bit_field_data(&other,BIT_SIZE,data);
-    if(result == OK)
-    {
-        result = copy_bit_field_data(&other,bfd,BIT_SIZE);
-    }
-    return result;
-}
-
-/* Copy data from BIT_FIELD_DATA */
-RESULT copy_from_bit_field_data(
-    struct bit_field_data * const bfd,
-    unsigned int BIT_SIZE,
-    WORD_TYPE * const data)
-{
-    RESULT result = OK;
-    struct bit_field_data other = {0};
-    result = set_bit_field_data(&other,BIT_SIZE,data);
-    if(result == OK)
-    {
-        copy_bit_field_data(bfd,&other,BIT_SIZE);
     }
     return result;
 }
