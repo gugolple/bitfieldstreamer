@@ -200,6 +200,7 @@ void bitfieldstream_read_bitfieldvalues(
 int procesado(int argc __attribute__((unused)),
               char **argv __attribute__((unused)))
 {
+    enum BITFIELDSTREAM_RESULT result = OK;
     WORD_TYPE buffer[BUFFER_SIZE];
     struct bitfieldstream bfs, *bfs_p;
     struct bitfieldstream bfsr, *bfsr_p;
@@ -213,9 +214,10 @@ int procesado(int argc __attribute__((unused)),
         .val6 = 330};
     struct prueba_fields pf_read;
     memset(buffer, 0x00, sizeof(buffer));
-    bfs = (struct bitfieldstream){.begin = NULL, .bit_size = 0};
+    bfs = (struct bitfieldstream){0};
     bfs_p = &bfs;
-    init_bitfieldstream(bfs_p, BUFFER_SIZE, buffer);
+    result = init_bitfieldstream(bfs_p, BUFFER_SIZE, buffer);
+    printf("RESULT INIT %d\n",result);
     bfsr = (struct bitfieldstream){0};
     bfsr_p = &bfsr;
     init_bitfieldstream_notclean(bfsr_p, BUFFER_SIZE, buffer);

@@ -16,24 +16,53 @@ int min(int const val1, int const val2)
 
 /* Checks if the BITFIELDSTREAM is EMPTY
  */
-void assert_bitfieldstream_empty(struct bitfieldstream const *const bfs __attribute__((unused)))
+RESULT assert_bitfieldstream_empty(struct bitfieldstream const *const bfs)
 {
-    assert(bfs->begin == NULL); /* Warn about possible memory leaks */
-    assert(bfs->bit_size == 0);
-    assert(bfs->current_bit == 0);
-    assert(bfs->current_word == 0);
+    RESULT result = OK;
+    if(bfs->begin != NULL)
+    {
+        result = ERROR;
+    }
+    if(bfs->bit_size != 0)
+    {
+        result = ERROR;
+    }
+    if(bfs->current_bit != 0)
+    {
+        result = ERROR;
+    }
+    if(bfs->current_word != 0)
+    {
+        result = ERROR;
+    }
+    return result;
 }
 
 /* Checks if the BITFIELDSTREAM has been initialized
  */
-void assert_bitfieldstream_valid(
-    struct bitfieldstream const *const bfs __attribute__((unused)))
+RESULT assert_bitfieldstream_valid(
+    struct bitfieldstream const *const bfs)
 {
+    RESULT result = OK;
     /* Warn about possible errors */
-    assert(bfs->begin != NULL);
-    assert(bfs->bit_size > 0);
-    assert(bfs->bit_size >= (bfs->current_word * WORD_SIZE));
-    assert(bfs->current_bit < WORD_SIZE);
+    if(bfs->begin == NULL)
+    {
+        result = ERROR;
+    }
+    if(bfs->bit_size <= 0)
+    {
+        result = ERROR;
+    }
+    if(bfs->bit_size <= (bfs->current_word * WORD_SIZE))
+    {
+        result = ERROR;
+    }
+    if(bfs->current_bit > WORD_SIZE ||
+        bfs->current_bit < 0)
+    {
+        result = ERROR;
+    }
+    return result;
 }
 
 /* Calculates the TOTAL amount of available bits*/
@@ -99,40 +128,74 @@ void init_set(
     bfs->current_word = 0;
 }
 
-void init_assert(
+RESULT init_validate(
     struct bitfieldstream *const bfs,
-    int const buffer_size_bits __attribute__((unused)),
-    WORD_TYPE *buffer __attribute__((unused)))
+    int const buffer_size_bits,
+    WORD_TYPE *buffer)
 {
-    assert_bitfieldstream_empty(bfs);
-    assert(buffer_size_bits > 0);
-    assert(buffer != NULL);
-    init_set(bfs, buffer_size_bits, buffer);
+    RESULT result = OK;
+    if(result == OK)
+    {
+        if(!(buffer_size_bits > 0))
+        {
+            result = ERROR;
+        }
+    }
+    if(result == OK)
+    {
+        if(buffer == NULL)
+        {
+            result = ERROR;
+        }
+    }
+    if(result == OK)
+    {
+        init_set(bfs,buffer_size_bits,buffer);
+    }
+    return result;
+}
+
+RESULT init_assert(
+    struct bitfieldstream *const bfs,
+    int const buffer_size_bits,
+    WORD_TYPE *buffer)
+{
+    RESULT result = OK;
+    result = assert_bitfieldstream_empty(bfs);
+    if(result == OK)
+    {
+        result = init_validate(bfs, buffer_size_bits, buffer);
+    }
+    return result;
 }
 
 /* This init WILL CHECK if the struct has been
  * initialized to 0, otherwise it will FAIL.
  * BUFFER_SIZE is an amount of WORD_SIZE.
  */
-void init_bitfieldstream(
+RESULT init_bitfieldstream(
     struct bitfieldstream *const bfs,
     int const buffer_size,
     WORD_TYPE *buffer)
 {
+    RESULT result = OK;
     int const bit_size = buffer_size * WORD_SIZE;
-    init_assert(bfs, bit_size, buffer);
+    result = init_assert(bfs, bit_size, buffer);
+    return result;
 }
 
 /* This version WILL NOT CHECK the contents of
  * the struct
  */
-void init_bitfieldstream_notclean(
+RESULT init_bitfieldstream_notclean(
     struct bitfieldstream *const bfs,
     int const buffer_size,
     WORD_TYPE *buffer)
 {
+    RESULT result = OK;
     int const bit_size = buffer_size * WORD_SIZE;
-    init_set(bfs, bit_size, buffer);
+    init_validate(bfs, bit_size, buffer);
+    return result;
 }
 
 /* Advance the pointers AND check correctness */
@@ -257,9 +320,18 @@ RESULT memory_copy_bitfieldstream(
     RESULT dest_allowed = ERROR;
 
     /* Insure valid streams */
-    assert_bitfieldstream_valid(source);
-    assert_bitfieldstream_valid(dest);
-    assert(bit_count > 0);
+    result = assert_bitfieldstream_valid(source);
+    if(result == OK)
+    {
+        result = assert_bitfieldstream_valid(dest);
+    }
+    if(result == OK)
+    {
+        if(!(bit_count > 0))
+        {
+            result = ERROR;
+        }
+    }
 
     /* Inicialize values */
     source_allowed = check_operation_allowed(source, bit_count);
@@ -268,7 +340,7 @@ RESULT memory_copy_bitfieldstream(
     /* BOTH BITFIELDSTREAMS MUST have enough data to complete
      * the copy.
      */
-    if (source_allowed == OK && dest_allowed == OK)
+    if (result == OK && source_allowed == OK && dest_allowed == OK)
     {
         memory_copy_bitfieldstream_logic(source, dest, bit_count);
         result = OK;
@@ -301,9 +373,12 @@ RESULT write_bitfieldstream(
 
     /* Initialize local structure */
     local_bfs = (struct bitfieldstream){0};
-    init_assert(local_bfs_p, bit_count, buffer);
+    result = init_assert(local_bfs_p, bit_count, buffer);
 
-    result = memory_copy_bitfieldstream(local_bfs_p, bfs, bit_count);
+    if(result == OK)
+    {
+        result = memory_copy_bitfieldstream(local_bfs_p, bfs, bit_count);
+    }
     return result;
 }
 
@@ -332,8 +407,11 @@ RESULT read_bitfieldstream(
 
     /* Initialize local structure */
     local_bfs = (struct bitfieldstream){0};
-    init_assert(local_bfs_p, bit_count, buffer);
+    result = init_assert(local_bfs_p, bit_count, buffer);
 
-    result = memory_copy_bitfieldstream(bfs, local_bfs_p, bit_count);
+    if(result == OK)
+    {
+        result = memory_copy_bitfieldstream(bfs, local_bfs_p, bit_count);
+    }
     return result;
 }

@@ -32,7 +32,7 @@ struct bitfieldstream
 /* buffer_size is exptected to be an amount of WORD_SIZE */
 /* and the handling of the buffer to be completily done with this H file */
 /* This init will ASSESERT that the BITFIELDSTREAM is initialized to 0 */
-void init_bitfieldstream(
+enum BITFIELDSTREAM_RESULT init_bitfieldstream(
     struct bitfieldstream *const bfs,
     int const buffer_size,
     WORD_TYPE *buffer);
@@ -41,7 +41,7 @@ void init_bitfieldstream(
  * it is only meant to use when you are very sure that you will never
  * leak memory.
  */
-void init_bitfieldstream_notclean(
+enum BITFIELDSTREAM_RESULT init_bitfieldstream_notclean(
     struct bitfieldstream *const bfs,
     int const buffer_size,
     WORD_TYPE *buffer);
