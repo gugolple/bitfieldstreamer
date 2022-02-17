@@ -87,6 +87,10 @@ int prueba_fields_assert(
         printf("val6 differ %d %d\n",s1->val6,s2->val6);
         errors++;
     }
+    if(errors == 0)
+    {
+        printf("Equal Structs\n");
+    }
     return errors;
 }
 
@@ -220,10 +224,10 @@ int procesado(int argc __attribute__((unused)),
     bitfieldstream_write_bitfieldvalues(bfs_p, &pf);
     bitfieldstream_read_bitfieldvalues(bfsr_p, &pf_read);
 
-
-
     print_struct_values(&pf);
     print_struct_values(&pf_read);
+
+    prueba_fields_assert(&pf,&pf_read);
 
     return 0;
 }
