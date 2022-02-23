@@ -6,6 +6,8 @@
 #include <string.h>
 #include <math.h>
 
+#define BYTE_SIZE 8
+
 typedef enum BITFIELDSTREAM_RESULT RESULT;
 
 RESULT validate_bitfieldstream_data(
@@ -59,10 +61,10 @@ RESULT process_bitfieldstream_data_array(
     RESULT result = OK;
     struct bit_field_data *current_data;
     unsigned int i;
-#define DEBUG_LOOP
-#undef DEBUG_LOOP
+/* #define DEBUG_LOOP
+ */
 #ifdef DEBUG_LOOP
-    unsigned int j, BYTE_SIZE;
+    unsigned int j, COPY_SIZE;
 #endif
     if (bfda->size > 0)
     {
@@ -74,9 +76,9 @@ RESULT process_bitfieldstream_data_array(
         {
 #ifdef DEBUG_LOOP
             /* To debug temporarily */
-            BYTE_SIZE = (int)floor(current_data->bit_size / 8) + 1;
+            COPY_SIZE = (int)floor(current_data->bit_size / BYTE_SIZE) + 1;
             printf("Iter %d, bits %d data:", i, current_data->bit_size);
-            for (j = 0; j < BYTE_SIZE; j++)
+            for (j = 0; j < COPY_SIZE; j++)
             {
                 printf(" %d", current_data->data[j]);
             }
@@ -116,7 +118,7 @@ RESULT copy_bit_field_data(
     struct bit_field_data *const dest,
     unsigned int BIT_SIZE)
 {
-    int const BYTE_SIZE = (int)floor(BIT_SIZE / 8) + 1;
+    int const COPY_SIZE = (int)floor(BIT_SIZE / BYTE_SIZE) + 1;
     RESULT result = OK;
     result = validate_bitfieldstream_data(source);
     result = validate_bitfieldstream_data(dest);
@@ -129,7 +131,7 @@ RESULT copy_bit_field_data(
     }
     if (result == OK)
     {
-        memcpy(dest->data, source->data, BYTE_SIZE);
+        memcpy(dest->data, source->data, COPY_SIZE);
     }
     return result;
 }
@@ -139,13 +141,13 @@ RESULT clean_bit_field_data(
     struct bit_field_data *const bfd, int const value)
 {
     RESULT result = OK;
-    int const BYTE_SIZE = (int)floor(bfd->bit_size / 8) + 1;
+    int const COPY_SIZE = (int)floor(bfd->bit_size / BYTE_SIZE) + 1;
     result = validate_bitfieldstream_data(bfd);
     if (result == OK)
     {
         if (bfd->bit_size > 0)
         {
-            memset(bfd->data, value, BYTE_SIZE);
+            memset(bfd->data, value, COPY_SIZE);
         }
     }
     return result;
