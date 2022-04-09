@@ -17,6 +17,7 @@ add_library(
 	$<TARGET_OBJECTS:bitfieldstreamer_objects>
 )
 
+# library source compilation target
 add_library(
 	bitfieldstreamer_objects
 	OBJECT
