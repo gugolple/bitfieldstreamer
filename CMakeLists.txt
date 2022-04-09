@@ -25,6 +25,12 @@ add_library(
 	src/bitfieldstreamer_array.c
 )
 
+# add flags to library
+target_compile_options(
+	bitfieldstreamer_objects
+	PRIVATE -fPIC
+)
+
 # add the executable
 add_executable(
 	main
@@ -36,6 +42,7 @@ target_link_libraries(
 	main
 	bitfieldstreamer
 )
+
 
 # CFlafs for compile
 set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -ansi -Wall -Wextra")
