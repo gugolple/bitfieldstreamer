@@ -6,7 +6,7 @@ project(bitfieldstreamer)
 
 # library extended functionality
 add_library(
-	bitfieldstreamer
+	bitfieldstreamer_static
 	$<TARGET_OBJECTS:bitfieldstreamer_objects>
 )
 
@@ -33,14 +33,14 @@ target_compile_options(
 
 # add the executable
 add_executable(
-	main
+	bitfieldstreamer
 	src/main.c
 )
 
 # link library to executable
 target_link_libraries(
-	main
 	bitfieldstreamer
+	PUBLIC bitfieldstreamer_static
 )
 
 
