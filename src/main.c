@@ -298,6 +298,9 @@ void prueba_data_array()
                i, bfdar.bitfields[i].bit_size, data, bit_values[i]);
     }
     printf("\nResult %d\n", compare_total == AMOUNT_FIELDS);
+#undef BUFFER_SIZE
+#undef AMOUNT_FIELDS
+#undef MAX_WORDS
 }
 
 int procesado(int argc __attribute__((unused)),
