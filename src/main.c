@@ -246,13 +246,13 @@ void prueba_data_array()
     const unsigned int bit_sizes[AMOUNT_FIELDS] =
         {1, 3, 2, 3, 12, 8, 11};
 
+    /* Storage alocation */
     WORD_TYPE buffer[BUFFER_SIZE] = {0};
+    WORD_TYPE storage[AMOUNT_FIELDS][MAX_WORDS] = {{0}};
+    WORD_TYPE storager[AMOUNT_FIELDS][MAX_WORDS] = {{0}};
 
-    WORD_TYPE storage[AMOUNT_FIELDS][MAX_WORDS];
-    WORD_TYPE storager[AMOUNT_FIELDS][MAX_WORDS];
-
-    struct bit_field_data bfd[AMOUNT_FIELDS];
-    struct bit_field_data bfdr[AMOUNT_FIELDS];
+    struct bit_field_data bfd[AMOUNT_FIELDS] = {0};
+    struct bit_field_data bfdr[AMOUNT_FIELDS] = {0};
 
     struct bit_field_data_array bfda =
         {.size = AMOUNT_FIELDS, .bitfields = bfd};
@@ -274,9 +274,8 @@ void prueba_data_array()
     for (i = 0; i < AMOUNT_FIELDS; i++)
     {
         /* Set the buffers */
-        set_bit_field_data(&bfdar.bitfields[i], MAX_WORDS * WORD_SIZE, storager[i]);
-        clean_bit_field_data(&bfdar.bitfields[i], 0);
         set_bit_field_data(&bfdar.bitfields[i], bit_sizes[i], storager[i]);
+        clean_bit_field_data(&bfdar.bitfields[i], 0);
         /* Set the buffers */
         set_bit_field_data(&bfda.bitfields[i], bit_sizes[i], storage[i]);
         clean_bit_field_data(&bfda.bitfields[i], 0);
@@ -298,6 +297,8 @@ void prueba_data_array()
                i, bfdar.bitfields[i].bit_size, data, bit_values[i]);
     }
     printf("\nResult %d\n", compare_total == AMOUNT_FIELDS);
+    /* For debug assert correct functioning */
+    assert(compare_total == AMOUNT_FIELDS);
 #undef BUFFER_SIZE
 #undef AMOUNT_FIELDS
 #undef MAX_WORDS
