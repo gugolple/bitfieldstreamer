@@ -7,14 +7,19 @@ project(bitfieldstreamer)
 # library extended functionality
 add_library(
 	bitfieldstreamer
-	src/bitfieldstreamer.c
-	src/bitfieldstreamer_array.c
+	$<TARGET_OBJECTS:bitfieldstreamer_objects>
 )
 
 # library dinamyc for extended compilation
 add_library(
 	bitfieldstreamer_shared
 	SHARED
+	$<TARGET_OBJECTS:bitfieldstreamer_objects>
+)
+
+add_library(
+	bitfieldstreamer_objects
+	OBJECT
 	src/bitfieldstreamer.c
 	src/bitfieldstreamer_array.c
 )
