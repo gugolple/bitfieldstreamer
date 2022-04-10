@@ -1,12 +1,12 @@
 cmake_minimum_required(VERSION 3.10)
 
-
 # set the project name
 project(bitfieldstreamer)
 
 # library extended functionality
 add_library(
 	bitfieldstreamer_static
+	STATIC
 	$<TARGET_OBJECTS:bitfieldstreamer_objects>
 )
 
@@ -42,7 +42,6 @@ target_link_libraries(
 	bitfieldstreamer
 	PUBLIC bitfieldstreamer_static
 )
-
 
 # CFlafs for compile
 set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -ansi -Wall -Wextra")
