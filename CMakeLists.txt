@@ -21,8 +21,8 @@ add_library(
 add_library(
 	bitfieldstreamer_objects
 	OBJECT
-	src/bitfieldstreamer.c
-	src/bitfieldstreamer_array.c
+	src/c_lib/bitfieldstreamer.c
+	src/c_lib/bitfieldstreamer_array.c
 )
 
 # add flags to library
