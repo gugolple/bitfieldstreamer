@@ -2,5 +2,9 @@
     "makefile.extensionOutputFolder": "./.vscode",
     "files.associations": {
         "string.h": "c"
+    },
+    "editor.rulers": [ 80,120 ],
+    "workbench.colorCustomizations": {
+        "editorRuler.foreground": "#ff4081"
     }
 }
