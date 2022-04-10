@@ -57,6 +57,11 @@ enum BITFIELDSTREAM_RESULT init_bitfieldstream_clean(
     int const buffer_size,
     WORD_TYPE *buffer);
 
+enum BITFIELDSTREAM_RESULT memory_copy_bitfieldstream(
+    struct bitfieldstream *const source,
+    struct bitfieldstream *const dest,
+    int const bit_count);
+
 /* Move to begining to loop again */
 enum BITFIELDSTREAM_RESULT reset_bitfieldstream(
     struct bitfieldstream *const bfs);
