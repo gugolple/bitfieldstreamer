@@ -72,7 +72,10 @@ enum BITFIELDSTREAM_RESULT write_word_bitfieldstream(
     struct bitfieldstream *const bfs,
     int const bit_count,
     WORD_TYPE value);
-/* Write the array as defined in bit_field_data with
- * it's contents
- */
+
+/* Read operations modify buffer */
+enum BITFIELDSTREAM_RESULT read_bitfieldstream(
+    struct bitfieldstream *const bfs,
+    int const bit_count,
+    WORD_TYPE *buffer);
 #endif

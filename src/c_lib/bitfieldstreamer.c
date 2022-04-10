@@ -229,6 +229,7 @@ RESULT init_bitfieldstream_clean(
     result = init_validate(bfs, bit_size, buffer);
     return result;
 }
+
 /* Advance the pointers AND check correctness */
 /* This version WILL FAIL if you advance more than
  * to complete the current WORD_SIZE
