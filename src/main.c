@@ -31,13 +31,13 @@ const unsigned char PRUEBA_FIELDS_BITS[] = {
 
 struct prueba_fields
 {
-    unsigned char val0 : SIZE_VAL0;
-    unsigned char val1 : SIZE_VAL1;
-    unsigned char val2 : SIZE_VAL2;
-    unsigned char val3 : SIZE_VAL3;
-    unsigned int val4 : SIZE_VAL4;
-    unsigned int val5 : SIZE_VAL5;
-    unsigned int val6 : SIZE_VAL6;
+    unsigned char val0;
+    unsigned char val1;
+    unsigned char val2;
+    unsigned char val3;
+    unsigned short val4;
+    unsigned short val5;
+    unsigned short val6;
 };
 
 int prueba_fields_assert(
@@ -233,23 +233,57 @@ void prueba_basica()
     prueba_fields_assert(&pf, &pf_read);
 }
 
+void set_bfda_pf(struct bit_field_data *bfd,
+    struct prueba_fields * pf)
+{
+    set_bit_field_data(&bfd[0], SIZE_VAL0, &pf->val0);
+    set_bit_field_data(&bfd[1], SIZE_VAL1, &pf->val1);
+    set_bit_field_data(&bfd[2], SIZE_VAL2, &pf->val2);
+    set_bit_field_data(&bfd[3], SIZE_VAL3, &pf->val3);
+    set_bit_field_data(&bfd[4], SIZE_VAL4, (WORD_TYPE*)&pf->val4);
+    set_bit_field_data(&bfd[5], SIZE_VAL5, (WORD_TYPE*)&pf->val5);
+    set_bit_field_data(&bfd[6], SIZE_VAL6, (WORD_TYPE*)&pf->val6);
+}
+
+void check_values_pf(struct prueba_fields const * pfo,
+    struct prueba_fields const * pfn)
+{
+    int errors = 0;
+    errors += pfo->val0 != pfn->val0;
+    printf("Valor Leido 0 %d %d %d\n",pfn->val0,pfo->val0,errors);
+    errors += pfo->val1 != pfn->val1;
+    printf("Valor Leido 1 %d %d %d\n",pfn->val1,pfo->val1,errors);
+    errors += pfo->val2 != pfn->val2;
+    printf("Valor Leido 2 %d %d %d\n",pfn->val2,pfo->val2,errors);
+    errors += pfo->val3 != pfn->val3;
+    printf("Valor Leido 3 %d %d %d\n",pfn->val3,pfo->val3,errors);
+    errors += pfo->val4 != pfn->val4;
+    printf("Valor Leido 4 %d %d %d\n",pfn->val4,pfo->val4,errors);
+    errors += pfo->val5 != pfn->val5;
+    printf("Valor Leido 5 %d %d %d\n",pfn->val5,pfo->val5,errors);
+    errors += pfo->val6 != pfn->val6;
+    printf("Valor Leido 6 %d %d %d\n",pfn->val6,pfo->val6,errors);
+    assert(errors==0);
+}
+
 void prueba_data_array()
 {
 #define BUFFER_SIZE 5
 #define AMOUNT_FIELDS 7
 #define MAX_WORDS 4
-    int i;
-    unsigned int data, compare_result, compare_total;
-    const unsigned int bit_values[AMOUNT_FIELDS] =
-        {1, 6, 0, 7, 3900, 195, 330};
 
-    const unsigned int bit_sizes[AMOUNT_FIELDS] =
-        {1, 3, 2, 3, 12, 8, 11};
-
-    /* Storage alocation */
     WORD_TYPE buffer[BUFFER_SIZE] = {0};
-    WORD_TYPE storage[AMOUNT_FIELDS][MAX_WORDS] = {{0}};
-    WORD_TYPE storager[AMOUNT_FIELDS][MAX_WORDS] = {{0}};
+
+    struct prueba_fields pf = {
+        .val0 = 1,
+        .val1 = 6,
+        .val2 = 0,
+        .val3 = 7,
+        .val4 = 3900,
+        .val5 = 195,
+        .val6 = 330};
+    
+    struct prueba_fields pfr = {0};
 
     struct bit_field_data bfd[AMOUNT_FIELDS] = {0};
     struct bit_field_data bfdr[AMOUNT_FIELDS] = {0};
@@ -265,40 +299,26 @@ void prueba_data_array()
     printf("\n");
     printf("Advanced copy\n");
 
+    set_bfda_pf(bfd,&pf);
+    set_bfda_pf(bfdr,&pfr);
+    printf("Origins %p %p\n",&pf,&pfr);
+
     init_bitfieldstream(&bfs, BUFFER_SIZE, buffer);
     init_bitfieldstream(&bfsr, BUFFER_SIZE, buffer);
 
     init_bit_field_data_array(&bfda, AMOUNT_FIELDS, bfd);
     init_bit_field_data_array(&bfdar, AMOUNT_FIELDS, bfdr);
 
-    for (i = 0; i < AMOUNT_FIELDS; i++)
-    {
-        /* Set the buffers */
-        set_bit_field_data(&bfdar.bitfields[i], bit_sizes[i], storager[i]);
-        clean_bit_field_data(&bfdar.bitfields[i], 0);
-        /* Set the buffers */
-        set_bit_field_data(&bfda.bitfields[i], bit_sizes[i], storage[i]);
-        clean_bit_field_data(&bfda.bitfields[i], 0);
-        copy_to_bit_field_data(&bfda.bitfields[i], bit_sizes[i],
-                               (WORD_TYPE *)&bit_values[i]);
-    }
-
     write_bitfieldstream_data_array(&bfs, &bfda);
     print_buffer(BUFFER_SIZE, buffer);
+
+    printf("VALUES %p %d %d %d\n",bfs.begin,bfs.bit_size,bfs.current_bit,bfs.current_word);
+    printf("VALUES %p %d %d %d\n",bfsr.begin,bfsr.bit_size,bfsr.current_bit,bfsr.current_word);
+
     read_bitfieldstream_data_array(&bfsr, &bfdar);
     printf("\nValues Read\n");
-    compare_total = 0;
-    for (i = 0; i < AMOUNT_FIELDS; i++)
-    {
-        data = *(unsigned int *)bfdar.bitfields[i].data;
-        compare_result = (bit_values[i] == data);
-        compare_total += compare_result;
-        printf("Val id: %2d size: %2d val: %5d expected: %5d\n",
-               i, bfdar.bitfields[i].bit_size, data, bit_values[i]);
-    }
-    printf("\nResult %d\n", compare_total == AMOUNT_FIELDS);
-    /* For debug assert correct functioning */
-    assert(compare_total == AMOUNT_FIELDS);
+
+    check_values_pf(&pf,&pfr);
 #undef BUFFER_SIZE
 #undef AMOUNT_FIELDS
 #undef MAX_WORDS

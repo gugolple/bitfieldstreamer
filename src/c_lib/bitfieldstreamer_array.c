@@ -74,17 +74,30 @@ RESULT process_bitfieldstream_data_array(
             i < bfda->size && result == OK;
             i++, current_data++)
         {
+            assert(current_data->data!=NULL);
 #ifdef DEBUG_LOOP
             /* To debug temporarily */
-            COPY_SIZE = (int)floor(current_data->bit_size / BYTE_SIZE) + 1;
-            printf("Iter %d, bits %d data:", i, current_data->bit_size);
+            COPY_SIZE = (int)floor((current_data->bit_size-1) / BYTE_SIZE) + 1;
+            printf("Iter %d, bits %d, size %d, data:", i, 
+                current_data->bit_size, COPY_SIZE);
             for (j = 0; j < COPY_SIZE; j++)
             {
-                printf(" %d", current_data->data[j]);
+                printf(" %p %d", &current_data->data[j], current_data->data[j]);
             }
             printf("\n");
 #endif
             result = (*process)(bfs, current_data);
+#ifdef DEBUG_LOOP
+            /* To debug temporarily */
+            COPY_SIZE = (int)floor((current_data->bit_size-1) / BYTE_SIZE) + 1;
+            printf("Iter %d, bits %d, size %d, data:", i, 
+                current_data->bit_size, COPY_SIZE);
+            for (j = 0; j < COPY_SIZE; j++)
+            {
+                printf(" %p %d", &current_data->data[j], current_data->data[j]);
+            }
+            printf("\n");
+#endif
         }
     }
     else
@@ -100,7 +113,8 @@ RESULT write_bitfieldstream_data_array(
     struct bit_field_data_array const *const bfda)
 {
     RESULT result = ERROR;
-    result = process_bitfieldstream_data_array(bfs, bfda, write_bitfieldstream_data);
+    result = process_bitfieldstream_data_array(bfs, bfda,
+        write_bitfieldstream_data);
     return result;
 }
 
@@ -109,7 +123,8 @@ RESULT read_bitfieldstream_data_array(
     struct bit_field_data_array *const bfda)
 {
     RESULT result = ERROR;
-    result = process_bitfieldstream_data_array(bfs, bfda, read_bitfieldstream_data);
+    result = process_bitfieldstream_data_array(bfs, bfda,
+        read_bitfieldstream_data);
     return result;
 }
 
