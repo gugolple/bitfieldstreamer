@@ -12,7 +12,7 @@ class BitFieldStreamerWrapper
 {
     public:
         BitFieldStreamerWrapper(int size);
-        virtual ~BitFieldStreamerWrapper();
+        virtual ~BitFieldStreamerWrapper() = default;
         enum BITFIELDSTREAM_RESULT resetPosition(void);
         std::unique_ptr<WORD_TYPE[]> readBits(unsigned int const);
         enum BITFIELDSTREAM_RESULT  copyFrom(

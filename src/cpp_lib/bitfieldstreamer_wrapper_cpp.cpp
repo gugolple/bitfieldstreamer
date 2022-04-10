@@ -3,21 +3,12 @@
 #include <memory>
 #include <math.h>
 
-constexpr unsigned int calculateBytes(unsigned int const bitCount)
-{
-    return ceil(bitCount/WORD_SIZE);
-}
 
 /* BitFieldStreamerWrapper */
 BitFieldStreamerWrapper::BitFieldStreamerWrapper(int size)
 {
     storage = std::make_unique<WORD_TYPE[]>(size);
     init_bitfieldstream_clean(&this->bfs,size,storage.get());
-}
-
-BitFieldStreamerWrapper::~BitFieldStreamerWrapper()
-{
-
 }
 
 enum BITFIELDSTREAM_RESULT BitFieldStreamerWrapper::resetPosition(void)

@@ -7,6 +7,11 @@
 
 typedef enum BITFIELDSTREAM_RESULT RESULT;
 
+unsigned int calculateBytes(unsigned int const bitCount)
+{
+    return ceil(bitCount/WORD_SIZE);
+}
+
 /* Simple and quick MIN function of 2 values */
 int min(int const val1, int const val2)
 {

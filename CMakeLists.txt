@@ -55,7 +55,6 @@ add_library(
 	OBJECT
 	src/cpp_lib/bitfieldstreamer_cpp.cpp
 	src/cpp_lib/bitfieldstreamer_wrapper_cpp.cpp
-	src/cpp_lib/bitfieldstreamer_array_wrapper_cpp.cpp
 )
 
 target_link_libraries(

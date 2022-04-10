@@ -32,6 +32,8 @@ struct bitfieldstream
     unsigned int current_bit;
 };
 
+unsigned int calculateBytes(unsigned int const bitCount);
+
 /* buffer_size is exptected to be an amount of WORD_SIZE */
 /* and the handling of the buffer to be completily done with this H file */
 /* This init will ASSESERT that the BITFIELDSTREAM is initialized to 0 */
