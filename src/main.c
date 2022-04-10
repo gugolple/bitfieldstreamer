@@ -312,8 +312,10 @@ void prueba_data_array()
     write_bitfieldstream_data_array(&bfs, &bfda);
     print_buffer(BUFFER_SIZE, buffer);
 
-    printf("VALUES %p %d %d %d\n",bfs.begin,bfs.bit_size,bfs.current_bit,bfs.current_word);
-    printf("VALUES %p %d %d %d\n",bfsr.begin,bfsr.bit_size,bfsr.current_bit,bfsr.current_word);
+    printf("VALUES %p %d %d %d\n",bfs.begin,bfs.bit_size,bfs.current_bit,
+        bfs.current_word);
+    printf("VALUES %p %d %d %d\n",bfsr.begin,bfsr.bit_size,bfsr.current_bit,
+        bfsr.current_word);
 
     read_bitfieldstream_data_array(&bfsr, &bfdar);
     printf("\nValues Read\n");
