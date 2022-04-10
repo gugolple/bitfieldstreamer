@@ -197,13 +197,20 @@ RESULT init_bit_field_data_array(struct bit_field_data_array *const bfda,
                                  struct bit_field_data *const bfd_a)
 {
     RESULT result = OK;
-    if (AMOUNT == 0)
+    if (AMOUNT <= 0)
     {
         result = ERROR;
     }
     if (result == OK)
     {
         if (bfd_a == NULL)
+        {
+            result = ERROR;
+        }
+    }
+    if (result == OK)
+    {
+        if (bfda == NULL)
         {
             result = ERROR;
         }

@@ -216,6 +216,19 @@ RESULT init_bitfieldstream_notclean(
     return result;
 }
 
+/* This init WILL set the struct to 0.
+ * BUFFER_SIZE is an amount of WORD_SIZE.
+ */
+RESULT init_bitfieldstream_clean(
+    struct bitfieldstream *const bfs,
+    int const buffer_size,
+    WORD_TYPE *buffer)
+{
+    RESULT result = OK;
+    int const bit_size = buffer_size * WORD_SIZE;
+    result = init_validate(bfs, bit_size, buffer);
+    return result;
+}
 /* Advance the pointers AND check correctness */
 /* This version WILL FAIL if you advance more than
  * to complete the current WORD_SIZE

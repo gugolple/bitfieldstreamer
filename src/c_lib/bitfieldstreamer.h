@@ -49,6 +49,14 @@ enum BITFIELDSTREAM_RESULT init_bitfieldstream_notclean(
     int const buffer_size,
     WORD_TYPE *buffer);
 
+/* buffer_size is exptected to be an amount of WORD_SIZE */
+/* and the handling of the buffer to be completily done with this H file */
+/* This WILL set the struct to all 0 */
+enum BITFIELDSTREAM_RESULT init_bitfieldstream_clean(
+    struct bitfieldstream *const bfs,
+    int const buffer_size,
+    WORD_TYPE *buffer);
+
 /* Move to begining to loop again */
 enum BITFIELDSTREAM_RESULT reset_bitfieldstream(
     struct bitfieldstream *const bfs);
