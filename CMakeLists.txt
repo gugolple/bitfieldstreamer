@@ -57,9 +57,31 @@ add_library(
 	src/cpp_lib/bitfieldstreamer_wrapper_cpp.cpp
 )
 
-target_link_libraries(
+target_compile_options(
 	bitfieldstreamer_cpp_objects
-	PUBLIC bitfieldstreamer_objects
+	PRIVATE -fPIC
+)
+
+# library extended functionality
+add_library(
+	bitfieldstreamer_cpp_static
+	STATIC
+)
+
+target_link_libraries(
+	bitfieldstreamer_cpp_static
+	PRIVATE bitfieldstreamer_cpp_objects
+)
+
+# library dinamyc for extended compilation
+add_library(
+	bitfieldstreamer_cpp_shared
+	SHARED
+)
+
+target_link_libraries(
+	bitfieldstreamer_cpp_shared
+	PRIVATE bitfieldstreamer_cpp_objects
 )
 
 # add the executable
@@ -69,8 +91,9 @@ add_executable(
 )
 
 target_link_libraries(
-	bitfieldstreamer_exec
-	PUBLIC bitfieldstreamer_cpp_objects
+	bitfieldstreamer_cpp_exec
+	PRIVATE bitfieldstreamer_objects
+	PRIVATE bitfieldstreamer_cpp_objects
 )
 
 # CFlags for compile
