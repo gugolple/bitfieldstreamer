@@ -249,21 +249,29 @@ void check_values_pf(struct prueba_fields const * pfo,
     struct prueba_fields const * pfn)
 {
     int errors = 0;
-    errors += pfo->val0 != pfn->val0;
+    int total_errors = 0;
+    errors = pfo->val0 == pfn->val0;
+    total_errors += !errors;
     printf("Valor Leido 0 %d %d %d\n",pfn->val0,pfo->val0,errors);
-    errors += pfo->val1 != pfn->val1;
+    errors = pfo->val1 == pfn->val1;
+    total_errors += !errors;
     printf("Valor Leido 1 %d %d %d\n",pfn->val1,pfo->val1,errors);
-    errors += pfo->val2 != pfn->val2;
+    errors = pfo->val2 == pfn->val2;
+    total_errors += !errors;
     printf("Valor Leido 2 %d %d %d\n",pfn->val2,pfo->val2,errors);
-    errors += pfo->val3 != pfn->val3;
+    errors = pfo->val3 == pfn->val3;
+    total_errors += !errors;
     printf("Valor Leido 3 %d %d %d\n",pfn->val3,pfo->val3,errors);
-    errors += pfo->val4 != pfn->val4;
+    errors = pfo->val4 == pfn->val4;
+    total_errors += !errors;
     printf("Valor Leido 4 %d %d %d\n",pfn->val4,pfo->val4,errors);
-    errors += pfo->val5 != pfn->val5;
+    errors = pfo->val5 == pfn->val5;
+    total_errors += !errors;
     printf("Valor Leido 5 %d %d %d\n",pfn->val5,pfo->val5,errors);
-    errors += pfo->val6 != pfn->val6;
+    errors = pfo->val6 == pfn->val6;
+    total_errors += !errors;
     printf("Valor Leido 6 %d %d %d\n",pfn->val6,pfo->val6,errors);
-    assert(errors==0);
+    assert(total_errors==0);
 }
 
 void prueba_data_array()
