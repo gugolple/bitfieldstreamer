@@ -70,6 +70,7 @@ add_library(
 
 target_link_libraries(
 	bitfieldstreamer_cpp_static
+	PRIVATE bitfieldstreamer_objects
 	PRIVATE bitfieldstreamer_cpp_objects
 )
 
@@ -81,6 +82,7 @@ add_library(
 
 target_link_libraries(
 	bitfieldstreamer_cpp_shared
+	PRIVATE bitfieldstreamer_objects
 	PRIVATE bitfieldstreamer_cpp_objects
 )
 
