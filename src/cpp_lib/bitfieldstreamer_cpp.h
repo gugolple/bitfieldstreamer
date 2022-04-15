@@ -28,17 +28,18 @@ class BitField
 class BitFieldStreamer
 {
     public:
-        BitFieldStreamer(int streamSize);
-        BitFieldStreamer(int streamSize,
-            std::vector<std::tuple<int,int,WORD_TYPE*>> const &);
-        BitFieldStreamer(int streamSize,
-            std::vector<std::tuple<int,BitField>> const &);
+        BitFieldStreamer(std::shared_ptr<BitFieldStreamerWrapper>);
+        BitFieldStreamer(std::shared_ptr<BitFieldStreamerWrapper>,
+            std::vector<BitField> const &);
         BitFieldStreamer(BitFieldStreamer const &) = default;
         ~BitFieldStreamer() = default;
         BitField const & getBitField(int) const; 
+        void writeToStream(void);
+        void readFromStream(void);
+        void resetPositionStream(void);
     private:
-        BitFieldStreamerWrapper stream;
-        std::map<int,BitField> bitFields;
+        std::shared_ptr<BitFieldStreamerWrapper> stream;
+        std::vector<BitField> bitFields;
 };
 
 #endif

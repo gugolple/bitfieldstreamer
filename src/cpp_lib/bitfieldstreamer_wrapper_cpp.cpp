@@ -5,10 +5,11 @@
 
 
 /* BitFieldStreamerWrapper */
-BitFieldStreamerWrapper::BitFieldStreamerWrapper(int size)
+BitFieldStreamerWrapper::BitFieldStreamerWrapper(int size,WORD_TYPE* storage)
 {
-    storage = std::make_unique<WORD_TYPE[]>(size);
-    init_bitfieldstream_clean(&this->bfs,size,storage.get());
+    this->size = size;
+    this->storage = storage;
+    init_bitfieldstream_clean(&this->bfs,this->size,this->storage);
 }
 
 enum BITFIELDSTREAM_RESULT BitFieldStreamerWrapper::resetPosition(void)
@@ -28,11 +29,17 @@ std::unique_ptr<WORD_TYPE[]>
     return local;
 }
 
+enum BITFIELDSTREAM_RESULT BitFieldStreamerWrapper::readBits(
+    unsigned int const bitCount,WORD_TYPE* buffer)
+{
+    return read_bitfieldstream(&this->bfs,bitCount,buffer);
+}
+
 enum BITFIELDSTREAM_RESULT BitFieldStreamerWrapper::copyFrom(
-    class BitFieldStreamerWrapper * const org,
+    class BitFieldStreamerWrapper & org,
     int const bit_count)
 {
-    return memory_copy_bitfieldstream(&org->bfs,&this->bfs,bit_count);
+    return memory_copy_bitfieldstream(&org.bfs,&this->bfs,bit_count);
 }
 
 enum BITFIELDSTREAM_RESULT BitFieldStreamerWrapper::writeBuffer(

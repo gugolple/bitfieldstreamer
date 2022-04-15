@@ -35,34 +35,38 @@ int BitField::getBitSize() const
 }
 
 /* BitFieldStreamer */
-BitFieldStreamer::BitFieldStreamer(int streamSize) : stream(streamSize)
+BitFieldStreamer::BitFieldStreamer(
+    std::shared_ptr<BitFieldStreamerWrapper> stream) :
+    stream(stream), bitFields()
 {
 
 }
 
 /* ID BIT_SIZE STORAGE */
-BitFieldStreamer::BitFieldStreamer(int streamSize,
-    std::vector<std::tuple<int,int,WORD_TYPE*>> const & sizes) :
-    stream(streamSize), bitFields()
+BitFieldStreamer::BitFieldStreamer(
+    std::shared_ptr<BitFieldStreamerWrapper> stream,
+    std::vector<BitField> const & sizes) :
+    stream(stream), bitFields(sizes)
 {
-    for(auto const & it : sizes)
+}
+
+void BitFieldStreamer::writeToStream(void)
+{
+    for(auto const & it : bitFields)
     {
-        bitFields.emplace(std::piecewise_construct,
-            std::forward_as_tuple(std::get<0>(it)),
-            std::forward_as_tuple(std::get<1>(it),std::get<2>(it)));
+        stream->writeBuffer(it.getBitSize(),it.getStorage());
     }
 }
 
-/* ID BIT_SIZE STORAGE */
-BitFieldStreamer::BitFieldStreamer(int streamSize,
-    std::vector<std::tuple<int,BitField>> const & sizes) :
-    stream(streamSize), bitFields()
+void BitFieldStreamer::readFromStream(void)
 {
-    using namespace std;
-    for(auto const & it : sizes)
+    for(auto const & it : bitFields)
     {
-        bitFields.emplace(pair<int,BitField>(get<0>(it),get<1>(it)));
+        stream->readBits(it.getBitSize(),it.getStorage());
     }
 }
 
-
+void BitFieldStreamer::resetPositionStream(void)
+{
+    stream->resetPosition();
+}
