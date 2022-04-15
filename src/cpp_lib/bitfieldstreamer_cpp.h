@@ -31,6 +31,9 @@ class BitFieldStreamer
         BitFieldStreamer(std::shared_ptr<BitFieldStreamerWrapper>);
         BitFieldStreamer(std::shared_ptr<BitFieldStreamerWrapper>,
             std::vector<BitField> const &);
+        BitFieldStreamer(int,WORD_TYPE*);
+        BitFieldStreamer(int,WORD_TYPE*,
+            std::vector<BitField> const &);
         BitFieldStreamer(BitFieldStreamer const &) = default;
         ~BitFieldStreamer() = default;
         BitField const & getBitField(int) const; 
@@ -38,6 +41,8 @@ class BitFieldStreamer
         void readFromStream(void);
         void resetPositionStream(void);
     private:
+        void calculateBitSize(void);
+        int totalBits;
         std::shared_ptr<BitFieldStreamerWrapper> stream;
         std::vector<BitField> bitFields;
 };

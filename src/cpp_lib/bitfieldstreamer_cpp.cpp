@@ -1,5 +1,6 @@
 #include "bitfieldstreamer_cpp.h"
 #include <cstring>
+#include <stdio.h>
 #include <utility>
 
 /* BitField */
@@ -39,7 +40,7 @@ BitFieldStreamer::BitFieldStreamer(
     std::shared_ptr<BitFieldStreamerWrapper> stream) :
     stream(stream), bitFields()
 {
-
+    calculateBitSize();
 }
 
 /* ID BIT_SIZE STORAGE */
@@ -48,7 +49,16 @@ BitFieldStreamer::BitFieldStreamer(
     std::vector<BitField> const & sizes) :
     stream(stream), bitFields(sizes)
 {
+    calculateBitSize();
 }
+
+BitFieldStreamer::BitFieldStreamer(int size,WORD_TYPE* buffer):BitFieldStreamer(
+    std::make_shared<BitFieldStreamerWrapper>(size,buffer)) 
+{}
+BitFieldStreamer::BitFieldStreamer(int size,WORD_TYPE* buffer,
+            std::vector<BitField> const & sizes):BitFieldStreamer(
+    std::make_shared<BitFieldStreamerWrapper>(size,buffer),sizes)
+{}
 
 void BitFieldStreamer::writeToStream(void)
 {
@@ -68,5 +78,15 @@ void BitFieldStreamer::readFromStream(void)
 
 void BitFieldStreamer::resetPositionStream(void)
 {
-    stream->resetPosition();
+    auto res = stream->resetPosition();
+    printf("resetPosition %d\n",res);
+}
+
+void BitFieldStreamer::calculateBitSize(void)
+{
+    totalBits = 0;
+    for(auto const & it : bitFields)
+    {
+        totalBits+=it.getBitSize();
+    }
 }

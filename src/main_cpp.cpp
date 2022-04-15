@@ -2,6 +2,7 @@
 #include "bitfieldstreamer_cpp.h"
 
 #include <iostream>
+#include <cstring>
 
 #define VAL_COUNT 7
 #define BUFFER_SIZE 5
@@ -21,6 +22,11 @@
 #define VAL4 3900
 #define VAL5 195
 #define VAL6 330
+
+#define ALL_SIZES {SIZE_VAL0,SIZE_VAL1,SIZE_VAL2,SIZE_VAL3,SIZE_VAL4,SIZE_VAL5,SIZE_VAL6}
+#define ALL_VALS {VAL0,VAL1,VAL2,VAL3,VAL4,VAL5,VAL6}
+#define ALL_VALS_ZERO {0,0,0,0,0,0,0}
+#define OTHER_VALS {1,1,1,1,1,1,1}
 
 class PruebaFields{
     public:
@@ -67,26 +73,17 @@ class PruebaFields{
             cout << "Val5 " << val5 << "\n";
             cout << "Val6 " << val6 << "\n";
         }
-        constexpr int checkValues(std::initializer_list<int> il) const
+        void printValues(PruebaFields const & other) const
         {
-            int errors = 0;
-            int error = 0;
-            auto it = il.begin();
-            error = val0 == *it++;
-            errors += !error;
-            error = val1 == *it++;
-            errors += !error;
-            error = val2 == *it++;
-            errors += !error;
-            error = val3 == *it++;
-            errors += !error;
-            error = val4 == *it++;
-            errors += !error;
-            error = val5 == *it++;
-            errors += !error;
-            error = val6 == *it++;
-            errors += !error;
-            return errors;
+            using namespace std;
+            cout << "Values:\n";
+            cout << "Val0 "  << (int)val0 << ":" << (int)other.val0 << "\n";
+            cout << "Val1 "  << (int)val1 << ":" << (int)other.val1 << "\n";
+            cout << "Val2 "  << (int)val2 << ":" << (int)other.val2 << "\n";
+            cout << "Val3 "  << (int)val3 << ":" << (int)other.val3 << "\n";
+            cout << "Val4 "  << (int)val4 << ":" << (int)other.val4 << "\n";
+            cout << "Val5 "  << (int)val5 << ":" << (int)other.val5 << "\n";
+            cout << "Val6 "  << (int)val6 << ":" << (int)other.val6 << "\n";
         }
         constexpr int checkError(int const val,int const ref) const
         {
@@ -99,6 +96,19 @@ class PruebaFields{
             cout << "Pos " << pos << " val " << val << " ref " << ref << " err " 
                 << err << "\n";
             return err;
+        }
+        constexpr int checkValues(std::initializer_list<int> il) const
+        {
+            int errors = 0;
+            auto it = il.begin();
+            errors += checkError(val0,*it++);
+            errors += checkError(val1,*it++);
+            errors += checkError(val2,*it++);
+            errors += checkError(val3,*it++);
+            errors += checkError(val4,*it++);
+            errors += checkError(val5,*it++);
+            errors += checkError(val6,*it++);
+            return errors;
         }
         int checkPrintValues(std::initializer_list<int> il) const
         {
@@ -139,22 +149,34 @@ int main(int argc __attribute__((unused)), char *argv[] __attribute__((unused)))
 {
     using namespace std;
     auto storage = make_unique<WORD_TYPE[]>(BUFFER_SIZE);
-    auto bfswo = 
-        make_shared<BitFieldStreamerWrapper>(BUFFER_SIZE,storage.get());
-    auto bfswd = 
-        make_shared<BitFieldStreamerWrapper>(BUFFER_SIZE,storage.get());
-    PruebaFields pfso = {VAL0,VAL1,VAL2,VAL3,VAL4,VAL5,VAL6};
-    PruebaFields pfsd = {0,0,0,0,0,0,0};
+    PruebaFields pfso = ALL_VALS;
+    PruebaFields pfsd = ALL_VALS_ZERO;
     cout << "bitFields\n";
-    BitFieldStreamer bfso(bfswo,pfso.createBitFields());
-    BitFieldStreamer bfsd(bfswd,pfsd.createBitFields());
+    BitFieldStreamer bfso(BUFFER_SIZE,storage.get(),pfso.createBitFields());
+    BitFieldStreamer bfsd(BUFFER_SIZE,storage.get(),pfsd.createBitFields());
     cout << "Prueba cpp\n";
-    pfso.printValues();
     print_buffer(BUFFER_SIZE,storage.get());
     bfso.writeToStream();
     print_buffer(BUFFER_SIZE,storage.get());
     bfsd.readFromStream();
-    pfsd.printValues();
-    pfsd.checkPrintValues({VAL0,VAL1,VAL2,VAL3,VAL4,VAL5,VAL6});
+    pfso.printValues(pfsd);
+    pfsd.checkPrintValues(ALL_VALS);
+
+    cout << "Reset positions\n";
+    memset(storage.get(),0,sizeof(WORD_TYPE)*BUFFER_SIZE);
+    print_buffer(BUFFER_SIZE,storage.get());
+    bfso.resetPositionStream();
+    bfsd.resetPositionStream();
+    pfso = PruebaFields(ALL_VALS_ZERO);
+    pfsd = PruebaFields(OTHER_VALS);
+    pfsd.printValues(pfso);
+
+    cout << "Second copy\n";
+    bfsd.writeToStream();
+    print_buffer(BUFFER_SIZE,storage.get());
+    bfso.readFromStream();
+    pfso.checkPrintValues(OTHER_VALS);
+    pfsd.printValues(pfso);
+
     return 0;
 }

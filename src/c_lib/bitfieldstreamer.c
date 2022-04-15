@@ -73,7 +73,10 @@ RESULT reset_bitfieldstream(
     struct bitfieldstream *const bfs)
 {
     RESULT result = OK;
-    result = assert_bitfieldstream_valid(bfs);
+    if (bfs->begin == NULL)
+    {
+        result = ERROR;
+    }
     if (result == OK)
     {
         bfs->current_bit = 0;
