@@ -1,5 +1,6 @@
 # Set target system
 set(CMAKE_SYSTEM_NAME Linux)
+# Set target architecture
 set(CMAKE_SYSTEM_PROCESSOR arm)
 
 #set(CMAKE_SYSROOT /home/devel/rasp-pi-rootfs) # If sysroot is available
