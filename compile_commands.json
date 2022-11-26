@@ -1,0 +1,79 @@
+[
+{
+  "directory": "/home/gugo/development/cpp/bitfieldstreamer/build",
+  "command": "/usr/bin/cc -I/home/gugo/development/cpp/bitfieldstreamer/src/c_lib -I/home/gugo/development/cpp/bitfieldstreamer/src/cpp_lib -Wall -Wextra -ansi -fPIC -c -o CMakeFiles/bitfieldstreamer_objects.dir/src/c_lib/bitfieldstreamer_array.c.o /home/gugo/development/cpp/bitfieldstreamer/src/c_lib/bitfieldstreamer_array.c",
+  "file": "/home/gugo/development/cpp/bitfieldstreamer/src/c_lib/bitfieldstreamer_array.c",
+  "output": "/home/gugo/development/cpp/bitfieldstreamer/build/CMakeFiles/bitfieldstreamer_objects.dir/src/c_lib/bitfieldstreamer_array.c.o"
+},
+
+{
+  "directory": "/home/gugo/development/cpp/bitfieldstreamer/build",
+  "command": "/usr/bin/cc -I/home/gugo/development/cpp/bitfieldstreamer/src/c_lib -I/home/gugo/development/cpp/bitfieldstreamer/src/cpp_lib -Wall -Wextra -ansi -fPIC -c -o CMakeFiles/bitfieldstreamer_objects.dir/src/c_lib/bitfieldstreamer.c.o /home/gugo/development/cpp/bitfieldstreamer/src/c_lib/bitfieldstreamer.c",
+  "file": "/home/gugo/development/cpp/bitfieldstreamer/src/c_lib/bitfieldstreamer.c",
+  "output": "/home/gugo/development/cpp/bitfieldstreamer/build/CMakeFiles/bitfieldstreamer_objects.dir/src/c_lib/bitfieldstreamer.c.o"
+},
+
+{
+  "directory": "/home/gugo/development/cpp/bitfieldstreamer/build",
+  "command": "/usr/bin/cc -I/home/gugo/development/cpp/bitfieldstreamer/src/c_lib -I/home/gugo/development/cpp/bitfieldstreamer/src/cpp_lib -Wall -Wextra -ansi -c -o CMakeFiles/bitfieldstreamer_exec.dir/src/main.c.o /home/gugo/development/cpp/bitfieldstreamer/src/main.c",
+  "file": "/home/gugo/development/cpp/bitfieldstreamer/src/main.c",
+  "output": "/home/gugo/development/cpp/bitfieldstreamer/build/CMakeFiles/bitfieldstreamer_exec.dir/src/main.c.o"
+},
+
+{
+  "directory": "/home/gugo/development/cpp/bitfieldstreamer/build",
+  "command": "/usr/bin/c++ -I/home/gugo/development/cpp/bitfieldstreamer/src/c_lib -I/home/gugo/development/cpp/bitfieldstreamer/src/cpp_lib -Wall -Wextra -std=c++14 -fPIC -c -o CMakeFiles/bitfieldstreamer_cpp_objects.dir/src/cpp_lib/bitfieldstreamer_cpp.cpp.o /home/gugo/development/cpp/bitfieldstreamer/src/cpp_lib/bitfieldstreamer_cpp.cpp",
+  "file": "/home/gugo/development/cpp/bitfieldstreamer/src/cpp_lib/bitfieldstreamer_cpp.cpp",
+  "output": "/home/gugo/development/cpp/bitfieldstreamer/build/CMakeFiles/bitfieldstreamer_cpp_objects.dir/src/cpp_lib/bitfieldstreamer_cpp.cpp.o"
+},
+
+{
+  "directory": "/home/gugo/development/cpp/bitfieldstreamer/build",
+  "command": "/usr/bin/c++ -I/home/gugo/development/cpp/bitfieldstreamer/src/c_lib -I/home/gugo/development/cpp/bitfieldstreamer/src/cpp_lib -Wall -Wextra -std=c++14 -fPIC -c -o CMakeFiles/bitfieldstreamer_cpp_objects.dir/src/cpp_lib/bitfieldstreamer_wrapper_cpp.cpp.o /home/gugo/development/cpp/bitfieldstreamer/src/cpp_lib/bitfieldstreamer_wrapper_cpp.cpp",
+  "file": "/home/gugo/development/cpp/bitfieldstreamer/src/cpp_lib/bitfieldstreamer_wrapper_cpp.cpp",
+  "output": "/home/gugo/development/cpp/bitfieldstreamer/build/CMakeFiles/bitfieldstreamer_cpp_objects.dir/src/cpp_lib/bitfieldstreamer_wrapper_cpp.cpp.o"
+},
+
+{
+  "directory": "/home/gugo/development/cpp/bitfieldstreamer/build",
+  "command": "/usr/bin/c++ -I/home/gugo/development/cpp/bitfieldstreamer/src/c_lib -I/home/gugo/development/cpp/bitfieldstreamer/src/cpp_lib -Wall -Wextra -std=c++14 -c -o CMakeFiles/bitfieldstreamer_cpp_exec.dir/src/main_cpp.cpp.o /home/gugo/development/cpp/bitfieldstreamer/src/main_cpp.cpp",
+  "file": "/home/gugo/development/cpp/bitfieldstreamer/src/main_cpp.cpp",
+  "output": "/home/gugo/development/cpp/bitfieldstreamer/build/CMakeFiles/bitfieldstreamer_cpp_exec.dir/src/main_cpp.cpp.o"
+},
+
+{
+  "directory": "/home/gugo/development/cpp/bitfieldstreamer/build",
+  "command": "/usr/bin/cc -I/home/gugo/development/cpp/bitfieldstreamer/src/c_lib -I/home/gugo/development/cpp/bitfieldstreamer/src/cpp_lib -Wall -Wextra -ansi -fPIC -c /home/gugo/development/cpp/bitfieldstreamer/src/c_lib/bitfieldstreamer_array.h",
+  "file": "/home/gugo/development/cpp/bitfieldstreamer/src/c_lib/bitfieldstreamer_array.h"
+},
+
+{
+  "directory": "/home/gugo/development/cpp/bitfieldstreamer/build",
+  "command": "/usr/bin/cc -I/home/gugo/development/cpp/bitfieldstreamer/src/c_lib -I/home/gugo/development/cpp/bitfieldstreamer/src/cpp_lib -Wall -Wextra -ansi -fPIC -c /home/gugo/development/cpp/bitfieldstreamer/src/c_lib/bitfieldstreamer.h",
+  "file": "/home/gugo/development/cpp/bitfieldstreamer/src/c_lib/bitfieldstreamer.h"
+},
+
+{
+  "directory": "/home/gugo/development/cpp/bitfieldstreamer/build",
+  "command": "/usr/bin/cc -I/home/gugo/development/cpp/bitfieldstreamer/src/c_lib -I/home/gugo/development/cpp/bitfieldstreamer/src/cpp_lib -Wall -Wextra -ansi -c /home/gugo/development/cpp/bitfieldstreamer/src/main.h",
+  "file": "/home/gugo/development/cpp/bitfieldstreamer/src/main.h"
+},
+
+{
+  "directory": "/home/gugo/development/cpp/bitfieldstreamer/build",
+  "command": "/usr/bin/c++ -I/home/gugo/development/cpp/bitfieldstreamer/src/c_lib -I/home/gugo/development/cpp/bitfieldstreamer/src/cpp_lib -Wall -Wextra -std=c++14 -fPIC -c /home/gugo/development/cpp/bitfieldstreamer/src/cpp_lib/bitfieldstreamer_cpp.h",
+  "file": "/home/gugo/development/cpp/bitfieldstreamer/src/cpp_lib/bitfieldstreamer_cpp.h"
+},
+
+{
+  "directory": "/home/gugo/development/cpp/bitfieldstreamer/build",
+  "command": "/usr/bin/c++ -I/home/gugo/development/cpp/bitfieldstreamer/src/c_lib -I/home/gugo/development/cpp/bitfieldstreamer/src/cpp_lib -Wall -Wextra -std=c++14 -fPIC -c /home/gugo/development/cpp/bitfieldstreamer/src/cpp_lib/bitfieldstreamer_wrapper_cpp.h",
+  "file": "/home/gugo/development/cpp/bitfieldstreamer/src/cpp_lib/bitfieldstreamer_wrapper_cpp.h"
+},
+
+{
+  "directory": "/home/gugo/development/cpp/bitfieldstreamer/build",
+  "command": "/usr/bin/c++ -I/home/gugo/development/cpp/bitfieldstreamer/src/c_lib -I/home/gugo/development/cpp/bitfieldstreamer/src/cpp_lib -Wall -Wextra -std=c++14 -c /home/gugo/development/cpp/bitfieldstreamer/src/main_cpp.h",
+  "file": "/home/gugo/development/cpp/bitfieldstreamer/src/main_cpp.h"
+}
+]
