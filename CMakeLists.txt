@@ -145,3 +145,8 @@ if (CMAKE_BUILD_TYPE MATCHES profile)
         DEPENDS ${CMAKE_CURRENT_BINARY_DIR}/${CMAKE_PROJECT_NAME}.gcov
     )
 endif()
+
+install(TARGETS bitfieldstreamer_exec)
+install(TARGETS bitfieldstreamer_cpp_exec)
+install(TARGETS bitfieldstreamer_static)
+install(TARGETS bitfieldstreamer_shared)
